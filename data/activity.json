@@ -5,14 +5,32 @@
   "ownRepos": 17,
   "stars": 2,
   "followers": 7,
-  "recentPushCommits": null,
+  "recentPushCommits": 72,
   "lastPushed": "2026-12-03",
   "languages": [
-    { "name": "C", "pct": 46.8 },
-    { "name": "Python", "pct": 21.8 },
-    { "name": "C++", "pct": 9.2 },
-    { "name": "TypeScript", "pct": 8.0 },
-    { "name": "Java", "pct": 7.3 },
-    { "name": "Kotlin", "pct": 7.0 }
+    {
+      "name": "C",
+      "pct": 46.8
+    },
+    {
+      "name": "Python",
+      "pct": 21.8
+    },
+    {
+      "name": "C++",
+      "pct": 9.2
+    },
+    {
+      "name": "TypeScript",
+      "pct": 8
+    },
+    {
+      "name": "Java",
+      "pct": 7.3
+    },
+    {
+      "name": "Kotlin",
+      "pct": 7
+    }
   ]
 }
