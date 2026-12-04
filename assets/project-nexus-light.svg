@@ -1,10 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="412" height="148" viewBox="0 0 412 148" role="img" aria-label="Nexus-Support: Android · Backend · Web">
-  <rect x="0.5" y="0.5" width="411" height="147" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
-  <text x="20" y="34" fill="#1F2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Nexus-Support</text>
-  <text x="392" y="33" text-anchor="end" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">Android · Backend · Web</text>
-  <line x1="20" y1="46" x2="392" y2="46" stroke="#D0D7DE" stroke-width="1"/>
-  <text x="20" y="70" fill="#57606A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Offline-first emergency mesh messaging &amp; tactical</text>
-  <text x="20" y="90" fill="#57606A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">incident coordination over Nearby &amp; PostGIS.</text>
-  <rect x="20" y="108" width="372" height="24" rx="6" fill="#EAEFF4"/>
-  <text x="30" y="124" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">Kotlin · Compose · FastAPI · PostGIS · React</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="161" viewBox="0 0 432 168" role="img" aria-label="Nexus-Support (Public): Offline emergency mesh messaging &amp; tactical incident console. Stack: Kotlin, Compose, FastAPI, PostGIS, React">
+  <style>
+    .card-in {
+      animation: cardRise 550ms cubic-bezier(.2,.8,.2,1) 0ms both;
+    }
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <g class="card-in">
+    <rect x="0.5" y="0.5" width="431" height="167" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="20" y="34" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Nexus-Support</text>
+    <text x="20" y="54" fill="#0369a1" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">Public ↗</text>
+    <g transform="translate(344,18)" fill="none" stroke="#0369a1" stroke-width="1.4" opacity="0.9">
+      <line x1="12" y1="32" x2="36" y2="10" stroke="#d0d7de"/>
+      <line x1="36" y1="10" x2="58" y2="32" stroke="#d0d7de"/>
+      <line x1="12" y1="32" x2="58" y2="32" stroke="#d0d7de"/>
+      <line x1="36" y1="10" x2="36" y2="46" stroke="#0369a1" stroke-dasharray="3 2"/>
+      <circle cx="12" cy="32" r="3.5" fill="#eaeef4"/>
+      <circle cx="58" cy="32" r="3.5" fill="#eaeef4"/>
+      <circle cx="36" cy="10" r="4" fill="#0369a1"/>
+      <circle cx="36" cy="46" r="3.5" fill="#047857" stroke="#047857"/>
+    </g>
+    <line x1="20" y1="68" x2="324" y2="68" stroke="#d0d7de"/>
+    <text x="20" y="96" fill="#4b5563" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="13.5">Offline emergency mesh messaging &amp; tactical incident console.</text>
+    <rect x="20" y="124" width="57" height="22" rx="6" fill="#eaeef4" stroke="#d0d7de"/>
+    <text x="48.5" y="139" text-anchor="middle" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">Kotlin</text>
+    <rect x="85" y="124" width="64" height="22" rx="6" fill="#eaeef4" stroke="#d0d7de"/>
+    <text x="117" y="139" text-anchor="middle" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">Compose</text>
+    <rect x="157" y="124" width="64" height="22" rx="6" fill="#eaeef4" stroke="#d0d7de"/>
+    <text x="189" y="139" text-anchor="middle" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">FastAPI</text>
+    <rect x="229" y="124" width="64" height="22" rx="6" fill="#eaeef4" stroke="#d0d7de"/>
+    <text x="261" y="139" text-anchor="middle" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">PostGIS</text>
+    <rect x="301" y="124" width="50" height="22" rx="6" fill="#eaeef4" stroke="#d0d7de"/>
+    <text x="326" y="139" text-anchor="middle" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">React</text>
+  </g>
 </svg>

@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "nexus",
+    "title": "Nexus-Support",
+    "repo": "Nexus-Support",
+    "url": "https://github.com/deekshudevang/Nexus-Support",
+    "visibility": "Public",
+    "problem": "Offline emergency mesh messaging & tactical incident console.",
+    "stack": ["Kotlin", "Compose", "FastAPI", "PostGIS", "React"],
+    "glyph": "mesh"
+  },
+  {
+    "slug": "antigravity",
+    "title": "Antigravity-Mobile-IDE",
+    "repo": "Antigravity-Mobile-IDE",
+    "url": "https://github.com/deekshudevang/Antigravity-Mobile-IDE",
+    "visibility": "Public",
+    "problem": "Android companion & CDP bridge for remote IDE control.",
+    "stack": ["Kotlin", "Node.js", "Rust", "Tailscale", "CDP"],
+    "glyph": "bridge"
+  },
+  {
+    "slug": "autoverse",
+    "title": "AutoVerse 3D",
+    "repo": "AUTOMOBILE-DASHBOARD-",
+    "url": "https://github.com/deekshudevang/AUTOMOBILE-DASHBOARD-",
+    "visibility": "Public",
+    "problem": "Browser 3D vehicle CAD configurator & OpenFOAM CFD lab.",
+    "stack": ["React", "TypeScript", "Three.js", "Fastify", "OpenFOAM"],
+    "glyph": "cfd"
+  },
+  {
+    "slug": "cattle",
+    "title": "Smart Cattle",
+    "repo": "smart-cattel",
+    "url": "https://github.com/deekshudevang/smart-cattel",
+    "visibility": "Public",
+    "problem": "IoT cattle telemetry, ML risk scoring & Android alerts.",
+    "stack": ["Kotlin", "FastAPI", "Arduino", "Scikit-learn", "SQLite"],
+    "glyph": "telemetry"
+  }
+]

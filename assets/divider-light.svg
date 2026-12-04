@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="12" viewBox="0 0 880 12" role="presentation" aria-hidden="true">
+  <style>
+    .sweep { animation: sweepLine 6000ms linear infinite; }
+    @keyframes sweepLine {
+      0% { transform: translateX(-140px); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateX(880px); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sweep { animation: none !important; opacity: 0 !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="div-grad-light" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#0369a1" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#0369a1" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0369a1" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="div-clip-light">
+      <rect x="0" y="5" width="880" height="2"/>
+    </clipPath>
+  </defs>
+  <line x1="0" y1="6" x2="880" y2="6" stroke="#d0d7de" stroke-width="1"/>
+  <g clip-path="url(#div-clip-light)">
+    <rect class="sweep" x="0" y="5" width="140" height="2" fill="url(#div-grad-light)"/>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+name: Update Nightly Profile Activity
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "tokens.json"
+      - "data/*.json"
+      - "scripts/*.mjs"
+      - ".github/workflows/update-activity.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-activity
+  cancel-in-progress: true
+
+jobs:
+  build-activity-assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "22"
+
+      - name: Fetch live GitHub activity data
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+        run: node scripts/fetch-activity.mjs
+
+      - name: Rebuild SVG assets from tokens and data
+        run: node scripts/build-assets.mjs
+
+      - name: Commit updated data and SVGs to main
+        run: |
+          if git diff --quiet data/activity.json assets/; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/activity.json assets/
+          git commit -m "chore: update nightly activity stats and SVG assets"
+          git push

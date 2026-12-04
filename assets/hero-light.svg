@@ -1,55 +1,71 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="168" viewBox="0 0 840 168" role="img" aria-label="Deekshith G — 3rd-Year CSE | Android | Backend | IoT | Open Source">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="196" viewBox="0 0 720 168" role="img" aria-label="Deekshith G — 3rd-Year B.E CSE Student: Android Systems, Backend APIs, IoT Telemetry, and Open Source, open to internships">
   <style>
-    .type-mask {
-      animation: reveal 1.8s steps(52, end) forwards;
+    .mesh { animation: meshDrift 6000ms cubic-bezier(.2,.8,.2,1) infinite alternate; transform-origin: 540px 84px; }
+    .pulse { animation: pulseDot 2400ms ease-in-out infinite; }
+    .role-item { opacity: 0; animation: roleCycle 10000ms cubic-bezier(.2,.8,.2,1) infinite; }
+    .r0 { animation-delay: 0s; }
+    .r1 { animation-delay: 2.5s; }
+    .r2 { animation-delay: 5s; }
+    .r3 { animation-delay: 7.5s; }
+    .static-role { opacity: 0; }
+    @keyframes meshDrift {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(-18px, 8px) scale(1.06); }
     }
-    .cursor {
-      animation: blink 1.05s step-end infinite;
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
     }
-    @keyframes reveal {
-      from { width: 0px; }
-      to { width: 454px; }
-    }
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
+    @keyframes roleCycle {
+      0% { opacity: 0; transform: translateY(6px); }
+      5%, 22% { opacity: 1; transform: translateY(0px); }
+      27%, 100% { opacity: 0; transform: translateY(-4px); }
     }
     @media (prefers-reduced-motion: reduce) {
-      .type-mask { animation: none; width: 454px; }
-      .cursor { animation: none; opacity: 1; }
+      .mesh, .pulse, .role-item { animation: none !important; }
+      .role-item { opacity: 0 !important; }
+      .static-role { opacity: 1 !important; }
+      .pulse { opacity: 1 !important; }
     }
   </style>
   <defs>
-    <clipPath id="role-clip-light">
-      <rect class="type-mask" x="36" y="106" width="454" height="28"/>
+    <radialGradient id="hero-glow-light" cx="78%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#0369a1" stop-opacity="0.16"/>
+      <stop offset="60%" stop-color="#047857" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#f6f8fa" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="hero-clip-light">
+      <rect x="0.5" y="0.5" width="719" height="167" rx="12"/>
     </clipPath>
   </defs>
-  <rect x="0.5" y="0.5" width="839" height="167" rx="12" fill="#F6F8FA" stroke="#D0D7DE"/>
-  <!-- Quiet Swiss architectural grid on right -->
-  <g stroke="#E5E7EB" stroke-width="1">
-    <line x1="640" y1="20" x2="812" y2="20"/>
-    <line x1="640" y1="56" x2="812" y2="56"/>
-    <line x1="640" y1="92" x2="812" y2="92"/>
-    <line x1="640" y1="128" x2="812" y2="128"/>
-    <line x1="668" y1="16" x2="668" y2="148"/>
-    <line x1="724" y1="16" x2="724" y2="148"/>
-    <line x1="780" y1="16" x2="780" y2="148"/>
+  <rect x="0.5" y="0.5" width="719" height="167" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+  <g clip-path="url(#hero-clip-light)">
+    <rect class="mesh" x="260" y="-40" width="520" height="260" fill="url(#hero-glow-light)"/>
+    <g stroke="#d0d7de" stroke-width="1" opacity="0.45">
+      <line x1="520" y1="0" x2="520" y2="168"/>
+      <line x1="600" y1="0" x2="600" y2="168"/>
+      <line x1="480" y1="56" x2="720" y2="56"/>
+      <line x1="480" y1="112" x2="720" y2="112"/>
+    </g>
   </g>
-  <rect x="668" y="56" width="56" height="36" rx="4" fill="none" stroke="#0369A1" stroke-width="1.5" opacity="0.75"/>
-  <circle cx="780" cy="56" r="4" fill="#0369A1"/>
+  <!-- Status pill -->
+  <rect x="32" y="24" width="268" height="26" rx="13" fill="#eaeef4" stroke="#d0d7de"/>
+  <circle class="pulse" cx="48" cy="37" r="4" fill="#047857"/>
+  <text x="60" y="41" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12" font-weight="500">3rd-Year CSE · Open to internships</text>
 
-  <!-- Eyebrow -->
-  <text x="36" y="38" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">@deekshudevang  ·  B.E CSE (3rd Year)</text>
+  <text x="688" y="41" text-anchor="end" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12">@deekshudevang</text>
 
-  <!-- Name -->
-  <text x="36" y="82" fill="#1F2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="600" letter-spacing="-0.5">Deekshith G</text>
+  <!-- Large display name -->
+  <text x="32" y="92" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="40" font-weight="600" letter-spacing="-1.2">Deekshith G</text>
 
-  <!-- Typing-style role line -->
-  <g clip-path="url(#role-clip-light)">
-    <text x="36" y="126" fill="#57606A" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5">3rd-Year CSE | Android | Backend | IoT | Open Source</text>
+  <!-- Animated role line + static reduced-motion fallback -->
+  <text x="32" y="128" fill="#0369a1" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="16" font-weight="600">&gt;</text>
+  <g transform="translate(18, 0)">
+    <text class="role-item r0" x="32" y="128" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="16" font-weight="500">Android Systems</text>
+  <text class="role-item r1" x="32" y="128" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="16" font-weight="500">Backend APIs</text>
+  <text class="role-item r2" x="32" y="128" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="16" font-weight="500">IoT Telemetry</text>
+  <text class="role-item r3" x="32" y="128" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="16" font-weight="500">Open Source</text>
+    <text class="static-role" x="32" y="128" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="16" font-weight="500">Android · Backend · IoT · Open Source</text>
   </g>
-  <rect class="cursor" x="494" y="112" width="2" height="17" fill="#0369A1"/>
-
-  <!-- Quiet bottom rule -->
-  <line x1="36" y1="146" x2="600" y2="146" stroke="#D0D7DE" stroke-width="1"/>
+  <text x="32" y="150" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12">B.E Computer Science &amp; Engineering</text>
 </svg>

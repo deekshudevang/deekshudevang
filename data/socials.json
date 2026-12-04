@@ -1,0 +1,30 @@
+[
+  {
+    "id": "instagram",
+    "label": "Instagram",
+    "handle": "@deekshu_devang",
+    "url": "https://www.instagram.com/deekshu_devang",
+    "brandHex": "#E4405F"
+  },
+  {
+    "id": "linkedin",
+    "label": "LinkedIn",
+    "handle": "Deekshith G",
+    "url": "https://www.linkedin.com/in/deekshith-g-594b8434b",
+    "brandHex": "#0A66C2"
+  },
+  {
+    "id": "email",
+    "label": "Email",
+    "handle": "deekshudevang@gmail.com",
+    "url": "mailto:deekshudevang@gmail.com",
+    "brandHex": "accent"
+  },
+  {
+    "id": "github",
+    "label": "GitHub",
+    "handle": "deekshudevang",
+    "url": "https://github.com/deekshudevang",
+    "brandHex": "text"
+  }
+]

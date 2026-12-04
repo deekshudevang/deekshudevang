@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="205" viewBox="0 0 720 176" role="img" aria-label="GitHub Activity for deekshudevang: 20 public repos, 17 owned repos, 2 stars, top languages by byte volume">
+  <defs>
+    <clipPath id="act-bar-clip">
+      <rect x="340" y="62" width="356" height="10" rx="5"/>
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="719" height="175" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="24" y="30" fill="#0369a1" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.2">GITHUB ACTIVITY</text>
+  <text x="696" y="30" text-anchor="end" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">Last push: 2026-12-03 · Synced 2026-12-04</text>
+  <line x1="24" y1="42" x2="696" y2="42" stroke="#d0d7de"/>
+  <line x1="316" y1="54" x2="316" y2="156" stroke="#d0d7de"/>
+  <text x="24" y="64" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="10.5">PUBLIC REPOS</text>
+  <text x="24" y="88" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="24" font-weight="600">20</text>
+  <text x="168" y="64" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="10.5">OWNED REPOS</text>
+  <text x="168" y="88" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="24" font-weight="600">17</text>
+  <text x="24" y="116" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="10.5">TOTAL STARS</text>
+  <text x="24" y="140" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="24" font-weight="600">2</text>
+  <text x="168" y="116" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="10.5">FOLLOWERS</text>
+  <text x="168" y="140" fill="#111827" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="24" font-weight="600">7</text>
+  <rect x="340" y="62" width="356" height="10" rx="5" fill="#e2e8f0"/>
+  <g clip-path="url(#act-bar-clip)"><rect x="340.00" y="62" width="166.44" height="10" fill="#64748b"/><rect x="506.44" y="62" width="77.53" height="10" fill="#3b82f6"/><rect x="583.97" y="62" width="32.72" height="10" fill="#ec4899"/><rect x="616.69" y="62" width="28.45" height="10" fill="#38bdf8"/><rect x="645.14" y="62" width="25.96" height="10" fill="#f59e0b"/><rect x="671.10" y="62" width="24.90" height="10" fill="#a78bfa"/></g>
+  <circle cx="345" cy="92" r="4.5" fill="#64748b"/>
+  <text x="356" y="96" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">C</text>
+  <text x="508" y="96" text-anchor="end" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12.5">46.8%</text>
+  <circle cx="527" cy="92" r="4.5" fill="#3b82f6"/>
+  <text x="538" y="96" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Python</text>
+  <text x="690" y="96" text-anchor="end" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12.5">21.8%</text>
+  <circle cx="345" cy="116" r="4.5" fill="#ec4899"/>
+  <text x="356" y="120" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">C++</text>
+  <text x="508" y="120" text-anchor="end" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12.5">9.2%</text>
+  <circle cx="527" cy="116" r="4.5" fill="#38bdf8"/>
+  <text x="538" y="120" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">TypeScript</text>
+  <text x="690" y="120" text-anchor="end" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12.5">8.0%</text>
+  <circle cx="345" cy="140" r="4.5" fill="#f59e0b"/>
+  <text x="356" y="144" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Java</text>
+  <text x="508" y="144" text-anchor="end" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12.5">7.3%</text>
+  <circle cx="527" cy="140" r="4.5" fill="#a78bfa"/>
+  <text x="538" y="144" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="500">Kotlin</text>
+  <text x="690" y="144" text-anchor="end" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12.5">7.0%</text>
+</svg>

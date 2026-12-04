@@ -1,10 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="412" height="148" viewBox="0 0 412 148" role="img" aria-label="AutoVerse 3D: TypeScript · 3D · CFD">
-  <rect x="0.5" y="0.5" width="411" height="147" rx="10" fill="#161B22" stroke="#30363D"/>
-  <text x="20" y="34" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600">AutoVerse 3D</text>
-  <text x="392" y="33" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">TypeScript · 3D · CFD</text>
-  <line x1="20" y1="46" x2="392" y2="46" stroke="#30363D" stroke-width="1"/>
-  <text x="20" y="70" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Browser-based 3D vehicle configurator, parametric</text>
-  <text x="20" y="90" fill="#8B949E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">CAD feature DAG, and OpenFOAM CFD benchmarks.</text>
-  <rect x="20" y="108" width="372" height="24" rx="6" fill="#1F2937"/>
-  <text x="30" y="124" fill="#F0F6FC" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">React · TypeScript · Three.js · Fastify · OpenFOAM</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="414" height="161" viewBox="0 0 432 168" role="img" aria-label="AutoVerse 3D (Public): Browser 3D vehicle CAD configurator &amp; OpenFOAM CFD lab. Stack: React, TypeScript, Three.js, Fastify, OpenFOAM">
+  <style>
+    .card-in {
+      animation: cardRise 550ms cubic-bezier(.2,.8,.2,1) 160ms both;
+    }
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <g class="card-in">
+    <rect x="0.5" y="0.5" width="431" height="167" rx="12" fill="#121826" stroke="#263048"/>
+    <text x="20" y="34" fill="#e6eaf2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">AutoVerse 3D</text>
+    <text x="20" y="54" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">Public ↗</text>
+    <g transform="translate(338,18)" fill="none" stroke-width="1.4">
+      <path d="M6 16c18-6 36-6 58 2" stroke="#263048"/>
+      <path d="M6 27c18-7 36-5 58 3" stroke="#38bdf8"/>
+      <path d="M6 39c18-3 36 0 58 4" stroke="#263048"/>
+      <path d="M22 28c10-6 22-4 30 2-8 2-20 2-30-2Z" fill="#13293d" stroke="#38bdf8"/>
+    </g>
+    <line x1="20" y1="68" x2="324" y2="68" stroke="#263048"/>
+    <text x="20" y="96" fill="#8b95ab" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="13.5">Browser 3D vehicle CAD configurator &amp; OpenFOAM CFD lab.</text>
+    <rect x="20" y="124" width="50" height="22" rx="6" fill="#1a2236" stroke="#263048"/>
+    <text x="45" y="139" text-anchor="middle" fill="#e6eaf2" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">React</text>
+    <rect x="78" y="124" width="84" height="22" rx="6" fill="#1a2236" stroke="#263048"/>
+    <text x="120" y="139" text-anchor="middle" fill="#e6eaf2" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">TypeScript</text>
+    <rect x="170" y="124" width="70" height="22" rx="6" fill="#1a2236" stroke="#263048"/>
+    <text x="205" y="139" text-anchor="middle" fill="#e6eaf2" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">Three.js</text>
+    <rect x="248" y="124" width="64" height="22" rx="6" fill="#1a2236" stroke="#263048"/>
+    <text x="280" y="139" text-anchor="middle" fill="#e6eaf2" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">Fastify</text>
+    <rect x="320" y="124" width="70" height="22" rx="6" fill="#1a2236" stroke="#263048"/>
+    <text x="355" y="139" text-anchor="middle" fill="#e6eaf2" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">OpenFOAM</text>
+  </g>
 </svg>

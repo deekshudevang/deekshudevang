@@ -1,0 +1,36 @@
+{
+  "productionGroups": [
+    {
+      "name": "Languages",
+      "items": ["Kotlin", "TypeScript", "JavaScript", "Python", "C++17", "C", "Rust", "HTML5", "CSS3"]
+    },
+    {
+      "name": "Android & Mobile",
+      "items": ["Jetpack Compose", "Material 3", "Nearby Connections", "Room / SQLCipher", "Google Tink", "JUnit / Robolectric / Espresso"]
+    },
+    {
+      "name": "Backend & Databases",
+      "items": ["FastAPI", "Node.js", "Express", "Fastify", "Django", "Flask", "PostgreSQL + PostGIS", "SQLite", "Redis", "MongoDB", "MySQL / Prisma", "REST & WebSockets"]
+    },
+    {
+      "name": "Web, 3D & Graphics",
+      "items": ["React", "Next.js", "Vite", "Tailwind CSS", "Three.js", "Leaflet", "OpenGL 3.3", "Dear ImGui", "Playwright"]
+    },
+    {
+      "name": "IoT & Embedded",
+      "items": ["Arduino Mega 2560", "MAX30102", "DHT11", "ADXL345", "HX711", "pH / LDR", "16x2 LCD", "PySerial", "Scikit-learn", "OpenCV"]
+    },
+    {
+      "name": "Engineering & CFD",
+      "items": ["OpenFOAM", "Ahmed & DrivAer CFD", "Parametric CAD DAG"]
+    },
+    {
+      "name": "DevOps & Tools",
+      "items": ["Git", "GitHub", "GitHub Actions", "Docker & Compose", "Caddy", "Tailscale", "CMake", "Gradle", "LaTeX", "Pytest / Vitest", "Antigravity IDE"]
+    }
+  ],
+  "exploring": {
+    "name": "Currently Exploring (Planned / Partial)",
+    "items": ["FreeCAD", "Gmsh", "LoRa / Meshtastic", "Protobuf", "PyTorch"]
+  }
+}

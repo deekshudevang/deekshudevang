@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="202" height="44" viewBox="0 0 212 44" role="img" aria-label="LinkedIn (Deekshith G) — clickable profile link">
+  <rect x="0.5" y="0.5" width="211" height="43" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="1" y="10" width="2.5" height="24" rx="1.2" fill="#0A66C2"/>
+  <g transform="translate(14,13)"><rect x="1" y="1" width="16" height="16" rx="3" fill="none" stroke="#0A66C2" stroke-width="1.5"/><circle cx="5.5" cy="5.5" r="1.1" fill="#0A66C2"/><path d="M5.5 8v5.5M9 13.5V8m0 1.8c.5-1.2 1.5-1.8 2.6-1.8 1.5 0 2.4 1 2.4 2.7v2.8" fill="none" stroke="#0A66C2" stroke-width="1.6" stroke-linecap="round"/></g>
+  <text x="40" y="21" fill="#111827" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">LinkedIn</text>
+  <text x="40" y="34" fill="#4b5563" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="10.5">Deekshith G</text>
+  <text x="198" y="26" text-anchor="end" fill="#0369a1" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="14" font-weight="600">↗</text>
+</svg>
