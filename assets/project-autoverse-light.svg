@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="148" viewBox="0 0 412 148" role="img" aria-label="AutoVerse 3D: TypeScript · 3D · CFD">
+  <rect x="0.5" y="0.5" width="411" height="147" rx="10" fill="#F6F8FA" stroke="#D0D7DE"/>
+  <text x="20" y="34" fill="#1F2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600">AutoVerse 3D</text>
+  <text x="392" y="33" text-anchor="end" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600">TypeScript · 3D · CFD</text>
+  <line x1="20" y1="46" x2="392" y2="46" stroke="#D0D7DE" stroke-width="1"/>
+  <text x="20" y="70" fill="#57606A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">Browser-based 3D vehicle configurator, parametric</text>
+  <text x="20" y="90" fill="#57606A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">CAD feature DAG, and OpenFOAM CFD benchmarks.</text>
+  <rect x="20" y="108" width="372" height="24" rx="6" fill="#EAEFF4"/>
+  <text x="30" y="124" fill="#1F2328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11">React · TypeScript · Three.js · Fastify · OpenFOAM</text>
+</svg>
