@@ -1,41 +1,49 @@
 [
   {
     "slug": "nexus",
+    "index": "01",
     "title": "Nexus-Support",
     "repo": "Nexus-Support",
     "url": "https://github.com/deekshudevang/Nexus-Support",
     "visibility": "Public",
-    "problem": "Offline emergency mesh messaging & tactical incident console.",
+    "line1": "Offline emergency mesh messaging & tactical",
+    "line2": "incident console over Nearby & PostGIS.",
     "stack": ["Kotlin", "Compose", "FastAPI", "PostGIS", "React"],
     "glyph": "mesh"
   },
   {
     "slug": "antigravity",
+    "index": "02",
     "title": "Antigravity-Mobile-IDE",
     "repo": "Antigravity-Mobile-IDE",
     "url": "https://github.com/deekshudevang/Antigravity-Mobile-IDE",
     "visibility": "Public",
-    "problem": "Android companion & CDP bridge for remote IDE control.",
+    "line1": "Android companion & Chrome DevTools bridge",
+    "line2": "for remote IDE workflows over Tailscale.",
     "stack": ["Kotlin", "Node.js", "Rust", "Tailscale", "CDP"],
     "glyph": "bridge"
   },
   {
     "slug": "autoverse",
+    "index": "03",
     "title": "AutoVerse 3D",
     "repo": "AUTOMOBILE-DASHBOARD-",
     "url": "https://github.com/deekshudevang/AUTOMOBILE-DASHBOARD-",
     "visibility": "Public",
-    "problem": "Browser 3D vehicle CAD configurator & OpenFOAM CFD lab.",
+    "line1": "Browser 3D vehicle CAD configurator with",
+    "line2": "parametric DAG & OpenFOAM CFD solver.",
     "stack": ["React", "TypeScript", "Three.js", "Fastify", "OpenFOAM"],
     "glyph": "cfd"
   },
   {
     "slug": "cattle",
+    "index": "04",
     "title": "Smart Cattle",
     "repo": "smart-cattel",
     "url": "https://github.com/deekshudevang/smart-cattel",
     "visibility": "Public",
-    "problem": "IoT cattle telemetry, ML risk scoring & Android alerts.",
+    "line1": "IoT vital-signs collar telemetry, ML risk",
+    "line2": "scoring, and real-time Android health alerts.",
     "stack": ["Kotlin", "FastAPI", "Arduino", "Scikit-learn", "SQLite"],
     "glyph": "telemetry"
   }

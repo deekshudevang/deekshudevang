@@ -7,10 +7,10 @@
 </p>
 
 <p>
-  <a href="https://www.instagram.com/deekshu_devang"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-instagram-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-instagram-light.svg" /><img alt="Instagram profile @deekshu_devang — open Instagram" src="./assets/social-instagram-dark.svg" width="202" /></picture></a>
-  <a href="https://www.linkedin.com/in/deekshith-g-594b8434b"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-linkedin-light.svg" /><img alt="LinkedIn profile for Deekshith G — connect on LinkedIn" src="./assets/social-linkedin-dark.svg" width="202" /></picture></a>
-  <a href="mailto:deekshudevang@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-email-light.svg" /><img alt="Email Deekshith G at deekshudevang@gmail.com" src="./assets/social-email-dark.svg" width="202" /></picture></a>
-  <a href="https://github.com/deekshudevang"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-github-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-github-light.svg" /><img alt="GitHub repositories for deekshudevang" src="./assets/social-github-dark.svg" width="202" /></picture></a>
+  <a href="https://www.instagram.com/deekshu_devang"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-instagram-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-instagram-light.svg" /><img alt="Instagram profile @deekshu_devang — open Instagram" src="./assets/social-instagram-dark.svg" width="204" /></picture></a>
+  <a href="https://www.linkedin.com/in/deekshith-g-594b8434b"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-linkedin-light.svg" /><img alt="LinkedIn profile for Deekshith G — connect on LinkedIn" src="./assets/social-linkedin-dark.svg" width="204" /></picture></a>
+  <a href="mailto:deekshudevang@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-email-light.svg" /><img alt="Email Deekshith G at deekshudevang@gmail.com" src="./assets/social-email-dark.svg" width="204" /></picture></a>
+  <a href="https://github.com/deekshudevang"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-github-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-github-light.svg" /><img alt="GitHub repositories for deekshudevang" src="./assets/social-github-dark.svg" width="204" /></picture></a>
 </p>
 
 <picture>
@@ -95,10 +95,10 @@
 </p>
 
 <p>
-  <a href="https://www.instagram.com/deekshu_devang"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-instagram-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-instagram-light.svg" /><img alt="Instagram profile @deekshu_devang" src="./assets/social-instagram-dark.svg" width="202" /></picture></a>
-  <a href="https://www.linkedin.com/in/deekshith-g-594b8434b"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-linkedin-light.svg" /><img alt="LinkedIn profile for Deekshith G" src="./assets/social-linkedin-dark.svg" width="202" /></picture></a>
-  <a href="mailto:deekshudevang@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-email-light.svg" /><img alt="Email Deekshith G" src="./assets/social-email-dark.svg" width="202" /></picture></a>
-  <a href="https://github.com/deekshudevang"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-github-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-github-light.svg" /><img alt="GitHub profile deekshudevang" src="./assets/social-github-dark.svg" width="202" /></picture></a>
+  <a href="https://www.instagram.com/deekshu_devang"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-instagram-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-instagram-light.svg" /><img alt="Instagram profile @deekshu_devang" src="./assets/social-instagram-dark.svg" width="204" /></picture></a>
+  <a href="https://www.linkedin.com/in/deekshith-g-594b8434b"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-linkedin-light.svg" /><img alt="LinkedIn profile for Deekshith G" src="./assets/social-linkedin-dark.svg" width="204" /></picture></a>
+  <a href="mailto:deekshudevang@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-email-light.svg" /><img alt="Email Deekshith G" src="./assets/social-email-dark.svg" width="204" /></picture></a>
+  <a href="https://github.com/deekshudevang"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/social-github-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/social-github-light.svg" /><img alt="GitHub profile deekshudevang" src="./assets/social-github-dark.svg" width="204" /></picture></a>
 </p>
 
 <sub>Built from `tokens.json` via `scripts/build-assets.mjs` · Updated nightly via GitHub Actions.</sub>
