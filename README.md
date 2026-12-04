@@ -6,7 +6,7 @@
   <img alt="Deekshith G — 3rd-Year CSE | Android | Backend | IoT | Open Source" src="./assets/hero-dark.svg" width="100%" />
 </picture>
 
-<p>3rd-year B.Tech CSE student building offline-first Android systems, Python/TypeScript backends, IoT pipelines, and 3D engineering tools.</p>
+<p>3rd-year B.E CSE student building offline-first Android systems, Python/TypeScript backends, IoT pipelines, and 3D engineering tools.</p>
 
 <p>
   <a href="https://www.instagram.com/deekshu_devang"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white"/></a>

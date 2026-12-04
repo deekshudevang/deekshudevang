@@ -39,7 +39,7 @@
   <circle cx="780" cy="56" r="4" fill="#0369A1"/>
 
   <!-- Eyebrow -->
-  <text x="36" y="38" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">@deekshudevang  ·  B.Tech CSE (3rd Year)</text>
+  <text x="36" y="38" fill="#0369A1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">@deekshudevang  ·  B.E CSE (3rd Year)</text>
 
   <!-- Name -->
   <text x="36" y="82" fill="#1F2328" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="600" letter-spacing="-0.5">Deekshith G</text>
