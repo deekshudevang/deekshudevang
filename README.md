@@ -43,9 +43,9 @@ I am **Deekshith G**, a 3rd-year B.E Computer Science & Engineering student buil
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin,ts,js,py,cpp,c,rust,html,css&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=kotlin,ts,js,py,cpp,c,rust,html,css&theme=light" />
-    <img alt="Languages: Kotlin, TypeScript, JavaScript, Python, C++17, C, Rust, HTML5, CSS3" src="https://skillicons.dev/icons?i=kotlin,ts,js,py,cpp,c,rust,html,css&theme=dark" height="44" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin%2Cts%2Cjs%2Cpy%2Ccpp%2Cc%2Crust%2Chtml%2Ccss&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=kotlin%2Cts%2Cjs%2Cpy%2Ccpp%2Cc%2Crust%2Chtml%2Ccss&theme=light" />
+    <img alt="Languages: Kotlin, TypeScript, JavaScript, Python, C++17, C, Rust, HTML5, CSS3" src="https://skillicons.dev/icons?i=kotlin%2Cts%2Cjs%2Cpy%2Ccpp%2Cc%2Crust%2Chtml%2Ccss&theme=dark" height="44" />
   </picture>
 </p>
 
@@ -53,9 +53,9 @@ I am **Deekshith G**, a 3rd-year B.E Computer Science & Engineering student buil
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=androidstudio,react,nextjs,vite,tailwind,threejs&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=androidstudio,react,nextjs,vite,tailwind,threejs&theme=light" />
-    <img alt="Frontend & Mobile: Android Studio, React, Next.js, Vite, Tailwind CSS, Three.js" src="https://skillicons.dev/icons?i=androidstudio,react,nextjs,vite,tailwind,threejs&theme=dark" height="44" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=androidstudio%2Creact%2Cnextjs%2Cvite%2Ctailwind%2Cthreejs&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=androidstudio%2Creact%2Cnextjs%2Cvite%2Ctailwind%2Cthreejs&theme=light" />
+    <img alt="Frontend & Mobile: Android Studio, React, Next.js, Vite, Tailwind CSS, Three.js" src="https://skillicons.dev/icons?i=androidstudio%2Creact%2Cnextjs%2Cvite%2Ctailwind%2Cthreejs&theme=dark" height="44" />
   </picture>
 </p>
 
@@ -65,9 +65,9 @@ I am **Deekshith G**, a 3rd-year B.E Computer Science & Engineering student buil
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=fastapi,nodejs,express,django,flask,postgres,sqlite,redis,mongodb,mysql,prisma&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=fastapi,nodejs,express,django,flask,postgres,sqlite,redis,mongodb,mysql,prisma&theme=light" />
-    <img alt="Backend & Databases: FastAPI, Node.js, Express, Django, Flask, PostgreSQL, SQLite, Redis, MongoDB, MySQL, Prisma" src="https://skillicons.dev/icons?i=fastapi,nodejs,express,django,flask,postgres,sqlite,redis,mongodb,mysql,prisma&theme=dark" height="44" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=fastapi%2Cnodejs%2Cexpress%2Cdjango%2Cflask%2Cpostgres%2Csqlite%2Credis%2Cmongodb%2Cmysql%2Cprisma&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=fastapi%2Cnodejs%2Cexpress%2Cdjango%2Cflask%2Cpostgres%2Csqlite%2Credis%2Cmongodb%2Cmysql%2Cprisma&theme=light" />
+    <img alt="Backend & Databases: FastAPI, Node.js, Express, Django, Flask, PostgreSQL, SQLite, Redis, MongoDB, MySQL, Prisma" src="https://skillicons.dev/icons?i=fastapi%2Cnodejs%2Cexpress%2Cdjango%2Cflask%2Cpostgres%2Csqlite%2Credis%2Cmongodb%2Cmysql%2Cprisma&theme=dark" height="44" />
   </picture>
 </p>
 
@@ -77,9 +77,9 @@ I am **Deekshith G**, a 3rd-year B.E Computer Science & Engineering student buil
 
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=git,github,githubactions,docker,cmake,gradle,latex,linux,arduino,sklearn,opencv&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=git,github,githubactions,docker,cmake,gradle,latex,linux,arduino,sklearn,opencv&theme=light" />
-    <img alt="Tools, DevOps & Embedded: Git, GitHub, GitHub Actions, Docker, CMake, Gradle, LaTeX, Linux, Arduino, Scikit-learn, OpenCV" src="https://skillicons.dev/icons?i=git,github,githubactions,docker,cmake,gradle,latex,linux,arduino,sklearn,opencv&theme=dark" height="44" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=git%2Cgithub%2Cgithubactions%2Cdocker%2Ccmake%2Cgradle%2Clatex%2Clinux%2Carduino%2Csklearn%2Copencv&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=git%2Cgithub%2Cgithubactions%2Cdocker%2Ccmake%2Cgradle%2Clatex%2Clinux%2Carduino%2Csklearn%2Copencv&theme=light" />
+    <img alt="Tools, DevOps & Embedded: Git, GitHub, GitHub Actions, Docker, CMake, Gradle, LaTeX, Linux, Arduino, Scikit-learn, OpenCV" src="https://skillicons.dev/icons?i=git%2Cgithub%2Cgithubactions%2Cdocker%2Ccmake%2Cgradle%2Clatex%2Clinux%2Carduino%2Csklearn%2Copencv&theme=dark" height="44" />
   </picture>
 </p>
 
