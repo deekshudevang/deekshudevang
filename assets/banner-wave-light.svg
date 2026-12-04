@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="190" viewBox="0 0 840 190" role="img" aria-label="Deekshith G (@deekshudevang) — 3rd-Year B.E CSE Student: Android Systems, Backend APIs, IoT &amp; Open Source">
+  <style>
+    .wave-a { animation: waveDriftA 9s ease-in-out infinite alternate; }
+    .wave-b { animation: waveDriftB 12s ease-in-out infinite alternate; }
+    .pulse { animation: pulseDot 2.2s ease-in-out infinite; }
+    @keyframes waveDriftA { 0% { transform: translateX(0px); } 100% { transform: translateX(-80px); } }
+    @keyframes waveDriftB { 0% { transform: translateX(-60px); } 100% { transform: translateX(20px); } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    @media (prefers-reduced-motion: reduce) {
+      .wave-a, .wave-b, .pulse { animation: none !important; transform: none !important; opacity: 1 !important; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="hdr-bg-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6f8fb"/>
+      <stop offset="65%" stop-color="#ebeef4"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <clipPath id="hdr-clip-light">
+      <rect x="0.5" y="0.5" width="839" height="189" rx="14"/>
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="839" height="189" rx="14" fill="url(#hdr-bg-light)" stroke="#d1d8e0"/>
+  <line x1="16" y1="1.5" x2="824" y2="1.5" stroke="#ffffff" stroke-opacity="0.75"/>
+  <g clip-path="url(#hdr-clip-light)">
+    <g stroke="#d1d8e0" stroke-width="1" opacity="0.28">
+      <line x1="560" y1="0" x2="560" y2="190"/>
+      <line x1="660" y1="0" x2="660" y2="190"/>
+      <line x1="760" y1="0" x2="760" y2="190"/>
+      <line x1="480" y1="54" x2="840" y2="54"/>
+      <line x1="480" y1="108" x2="840" y2="108"/>
+    </g>
+    <path class="wave-b" d="M-80 144 C 140 108, 360 178, 580 140 C 760 110, 880 156, 980 132 L 980 200 L -80 200 Z" fill="#0369a1" fill-opacity="0.11"/>
+    <path class="wave-a" d="M-40 156 C 180 184, 420 124, 660 158 C 800 176, 890 136, 980 154 L 980 200 L -40 200 Z" fill="#0369a1" fill-opacity="0.20"/>
+    <path d="M0 172 C 220 154, 460 182, 840 162 L 840 190 L 0 190 Z" fill="#ffffff" fill-opacity="0.45"/>
+  </g>
+  <rect x="28" y="24" width="286" height="26" rx="13" fill="#ffffff" stroke="#b8c2cf"/>
+  <circle class="pulse" cx="44" cy="37" r="4" fill="#047857"/>
+  <text x="56" y="41" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11.5" font-weight="500">3rd-Year CSE · Open to internships</text>
+  <text x="812" y="41" text-anchor="end" fill="#0369a1" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12" font-weight="600">@deekshudevang</text>
+  <text x="28" y="102" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" letter-spacing="-1.4">Deekshith G</text>
+  <text x="28" y="132" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13">Android Systems · Backend APIs · IoT Telemetry · Open Source</text>
+</svg>

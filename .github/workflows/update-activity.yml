@@ -42,14 +42,14 @@ jobs:
       - name: Rebuild SVG assets from tokens and data
         run: node scripts/build-assets.mjs
 
-      - name: Commit updated data and SVGs to main
+      - name: Commit updated data, SVGs, and README to branch
         run: |
-          if git diff --quiet data/activity.json assets/; then
+          if git diff --quiet data/activity.json assets/ README.md; then
             echo "No changes to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/activity.json assets/
-          git commit -m "chore: update nightly activity stats and SVG assets"
+          git add data/activity.json assets/ README.md
+          git commit -m "chore: update nightly activity stats, SVG assets, and README log"
           git push

@@ -4,9 +4,104 @@
   "publicRepos": 20,
   "ownRepos": 17,
   "stars": 2,
+  "forks": 0,
   "followers": 7,
-  "recentPushCommits": 72,
+  "recentPushCommits": 71,
+  "activeEventDays": 13,
+  "totalYearContributions": null,
+  "currentStreak": null,
+  "longestStreak": null,
   "lastPushed": "2026-12-03",
+  "dailyActivity": [
+    {
+      "date": "2026-11-21",
+      "count": 2
+    },
+    {
+      "date": "2026-11-22",
+      "count": 0
+    },
+    {
+      "date": "2026-11-23",
+      "count": 3
+    },
+    {
+      "date": "2026-11-24",
+      "count": 19
+    },
+    {
+      "date": "2026-11-25",
+      "count": 3
+    },
+    {
+      "date": "2026-11-26",
+      "count": 0
+    },
+    {
+      "date": "2026-11-27",
+      "count": 1
+    },
+    {
+      "date": "2026-11-28",
+      "count": 2
+    },
+    {
+      "date": "2026-11-29",
+      "count": 0
+    },
+    {
+      "date": "2026-11-30",
+      "count": 0
+    },
+    {
+      "date": "2026-12-01",
+      "count": 0
+    },
+    {
+      "date": "2026-12-02",
+      "count": 0
+    },
+    {
+      "date": "2026-12-03",
+      "count": 10
+    },
+    {
+      "date": "2026-12-04",
+      "count": 2
+    }
+  ],
+  "recentEvents": [
+    {
+      "date": "2026-12-04",
+      "action": "Opened PR in",
+      "repo": "deekshudevang",
+      "url": "https://github.com/deekshudevang/deekshudevang"
+    },
+    {
+      "date": "2026-12-03",
+      "action": "Created branch in",
+      "repo": "Nexus-Support",
+      "url": "https://github.com/deekshudevang/Nexus-Support"
+    },
+    {
+      "date": "2026-12-03",
+      "action": "Pushed 1 commit to",
+      "repo": "Nexus-Support",
+      "url": "https://github.com/deekshudevang/Nexus-Support"
+    },
+    {
+      "date": "2026-12-03",
+      "action": "Opened PR in",
+      "repo": "Nexus-Support",
+      "url": "https://github.com/deekshudevang/Nexus-Support"
+    },
+    {
+      "date": "2026-11-28",
+      "action": "Pushed 1 commit to",
+      "repo": "Nexus-Support",
+      "url": "https://github.com/deekshudevang/Nexus-Support"
+    }
+  ],
   "languages": [
     {
       "name": "C",
