@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="168" viewBox="0 0 840 168" role="img" aria-label="Deekshith G — 3rd-Year CSE | Android | Backend | IoT | Open Source">
+  <style>
+    .type-mask {
+      animation: reveal 1.8s steps(52, end) forwards;
+    }
+    .cursor {
+      animation: blink 1.05s step-end infinite;
+    }
+    @keyframes reveal {
+      from { width: 0px; }
+      to { width: 454px; }
+    }
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .type-mask { animation: none; width: 454px; }
+      .cursor { animation: none; opacity: 1; }
+    }
+  </style>
+  <defs>
+    <clipPath id="role-clip-dark">
+      <rect class="type-mask" x="36" y="106" width="454" height="28"/>
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="839" height="167" rx="12" fill="#161B22" stroke="#30363D"/>
+  <!-- Quiet Swiss architectural grid on right -->
+  <g stroke="#21262D" stroke-width="1">
+    <line x1="640" y1="20" x2="812" y2="20"/>
+    <line x1="640" y1="56" x2="812" y2="56"/>
+    <line x1="640" y1="92" x2="812" y2="92"/>
+    <line x1="640" y1="128" x2="812" y2="128"/>
+    <line x1="668" y1="16" x2="668" y2="148"/>
+    <line x1="724" y1="16" x2="724" y2="148"/>
+    <line x1="780" y1="16" x2="780" y2="148"/>
+  </g>
+  <rect x="668" y="56" width="56" height="36" rx="4" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0.75"/>
+  <circle cx="780" cy="56" r="4" fill="#38BDF8"/>
+
+  <!-- Eyebrow -->
+  <text x="36" y="38" fill="#38BDF8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600">@deekshudevang  ·  B.Tech CSE (3rd Year)</text>
+
+  <!-- Name -->
+  <text x="36" y="82" fill="#F0F6FC" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="34" font-weight="600" letter-spacing="-0.5">Deekshith G</text>
+
+  <!-- Typing-style role line -->
+  <g clip-path="url(#role-clip-dark)">
+    <text x="36" y="126" fill="#8B949E" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14.5">3rd-Year CSE | Android | Backend | IoT | Open Source</text>
+  </g>
+  <rect class="cursor" x="494" y="112" width="2" height="17" fill="#38BDF8"/>
+
+  <!-- Quiet bottom rule -->
+  <line x1="36" y1="146" x2="600" y2="146" stroke="#30363D" stroke-width="1"/>
+</svg>
