@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="106" viewBox="0 0 840 106" role="img" aria-label="Closing banner: Deekshith G — Open to internships and open-source collaboration">
+  <style>
+    .f-wave-a { animation: fwA 10s ease-in-out infinite alternate; }
+    .f-wave-b { animation: fwB 13s ease-in-out infinite alternate; }
+    @keyframes fwA { 0% { transform: translateX(0px); } 100% { transform: translateX(-70px); } }
+    @keyframes fwB { 0% { transform: translateX(-50px); } 100% { transform: translateX(25px); } }
+    @media (prefers-reduced-motion: reduce) { .f-wave-a, .f-wave-b { animation: none !important; transform: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="ftr-bg-dark" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#121826"/>
+      <stop offset="70%" stop-color="#182133"/>
+      <stop offset="100%" stop-color="#132a40"/>
+    </linearGradient>
+    <clipPath id="ftr-clip-dark"><rect x="0.5" y="0.5" width="839" height="105" rx="14"/></clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="839" height="105" rx="14" fill="url(#ftr-bg-dark)" stroke="#26324a"/>
+  <g clip-path="url(#ftr-clip-dark)">
+    <path class="f-wave-b" d="M-80 28 C 160 60, 420 4, 680 34 C 820 50, 900 18, 980 34 L 980 0 L -80 0 Z" fill="#38bdf8" fill-opacity="0.12"/>
+    <path class="f-wave-a" d="M-40 18 C 200 0, 440 46, 700 18 C 820 4, 900 28, 980 14 L 980 0 L -40 0 Z" fill="#38bdf8" fill-opacity="0.20"/>
+  </g>
+  <text x="28" y="64" fill="#e8edf5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600">Thanks for visiting — let&apos;s build resilient software.</text>
+  <text x="28" y="84" fill="#8e9bb2" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11">Precision Cyan theme · Generated via tokens.json &amp; GitHub Actions · Synced 2026-12-04</text>
+</svg>

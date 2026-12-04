@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * Single-source SVG generator for deekshudevang GitHub profile.
- * Reads tokens.json + data/*.json and writes dark & light SVGs to assets/.
- * Zero external requests, zero JS inside SVGs, full prefers-reduced-motion support.
+ * Single-source SVG + recent-activity compiler for deekshudevang GitHub profile.
+ * Generates self-hosted dark & light SVGs from tokens.json + data/*.json
+ * with zero external requests inside SVGs and full prefers-reduced-motion support.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -14,7 +14,6 @@ fs.mkdirSync(ASSETS, { recursive: true });
 const tokens = JSON.parse(fs.readFileSync(path.join(ROOT, "tokens.json"), "utf8"));
 const socials = JSON.parse(fs.readFileSync(path.join(ROOT, "data/socials.json"), "utf8"));
 const projects = JSON.parse(fs.readFileSync(path.join(ROOT, "data/projects.json"), "utf8"));
-const stack = JSON.parse(fs.readFileSync(path.join(ROOT, "data/stack.json"), "utf8"));
 const activity = JSON.parse(fs.readFileSync(path.join(ROOT, "data/activity.json"), "utf8"));
 
 const SANS = tokens.typography.sans;
@@ -38,42 +37,29 @@ const TECH_COLORS = {
   TypeScript: "#38bdf8",
   JavaScript: "#eab308",
   Python: "#3b82f6",
+  "C++": "#ec4899",
   "C++17": "#ec4899",
   C: "#94a3b8",
   Rust: "#fb923c",
   Java: "#f59e0b",
-  HTML5: "#f97316",
-  CSS3: "#0ea5e9",
   React: "#38bdf8",
-  "Next.js": "#94a3b8",
   FastAPI: "#34d399",
   Fastify: "#34d399",
   "Node.js": "#4ade80",
-  Django: "#22c55e",
-  "PostgreSQL + PostGIS": "#60a5fa",
   PostGIS: "#60a5fa",
   SQLite: "#38bdf8",
-  Redis: "#f87171",
-  MongoDB: "#4ade80",
   "Three.js": "#a78bfa",
-  "Tailwind CSS": "#22d3ee",
   Arduino: "#14b8a6",
-  "Arduino Mega 2560": "#14b8a6",
   "Scikit-learn": "#f59e0b",
   OpenFOAM: "#38bdf8",
   Tailscale: "#94a3b8",
-  "Docker & Compose": "#38bdf8",
-  GitHub: "#94a3b8",
-  "GitHub Actions": "#60a5fa",
 };
 
-/** Shared Bento card frame with 1px border + top specular highlight. */
 function cardShell(w, h, p, rx = 12) {
   return `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="${rx}" fill="${p.surface}" stroke="${p.border}"/>
   <line x1="${rx + 2}" y1="1.5" x2="${w - rx - 2}" y2="1.5" stroke="${p.specular}" stroke-opacity="${p.specularOpacity}"/>`;
 }
 
-// Inline brand icon paths (zero external requests)
 const SOCIAL_ICONS = {
   instagram: (col) =>
     `<g transform="translate(14,15) scale(0.95)" fill="none" stroke="${col}" stroke-width="1.6"><rect x="2" y="2" width="14" height="14" rx="4"/><circle cx="9" cy="9" r="3.2"/><circle cx="13.2" cy="4.8" r="0.8" fill="${col}" stroke="none"/></g>`,
@@ -83,17 +69,6 @@ const SOCIAL_ICONS = {
     `<g transform="translate(14,16)" fill="none" stroke="${col}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="2" width="16" height="12" rx="2"/><path d="m2 3.5 7 5 7-5"/></g>`,
   github: (col) =>
     `<g transform="translate(14,15) scale(0.75)"><path fill="${col}" fill-rule="evenodd" d="M12 1C5.92 1 1 5.92 1 12c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53 0-.26-.01-.95-.02-1.87-3.06.66-3.7-1.47-3.7-1.47-.5-1.27-1.22-1.61-1.22-1.61-.99-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.19 3.2.91.1-.71.38-1.19.7-1.47-2.44-.28-5.01-1.22-5.01-5.43 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.02 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.22-2.58 5.15-5.03 5.42.39.34.75 1.01.75 2.04 0 1.47-.01 2.66-.01 3.02 0 .29.2.64.76.53C19.85 20.98 23 16.86 23 12c0-6.08-4.92-11-11-11Z"/></g>`,
-};
-
-// Minimalist 12x12 category glyphs for Tech Matrix headers
-const CAT_ICONS = {
-  Languages: (c) => `<path d="M4 3 1 6l3 3M8 3l3 3-3 3M6.8 2.5 5.2 9.5" stroke="${c}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
-  "Android & Mobile": (c) => `<rect x="3" y="1" width="6" height="10" rx="1.4" stroke="${c}" stroke-width="1.3" fill="none"/><line x1="5" y1="9" x2="7" y2="9" stroke="${c}" stroke-width="1.3" stroke-linecap="round"/>`,
-  "Backend & Databases": (c) => `<ellipse cx="6" cy="3" rx="4" ry="1.6" stroke="${c}" stroke-width="1.2" fill="none"/><path d="M2 3v6c0 .9 1.8 1.6 4 1.6s4-.7 4-1.6V3M2 6c0 .9 1.8 1.6 4 1.6s4-.7 4-1.6" stroke="${c}" stroke-width="1.2" fill="none"/>`,
-  "Web, 3D & Graphics": (c) => `<polygon points="6,1 10.5,3.5 10.5,8.5 6,11 1.5,8.5 1.5,3.5" stroke="${c}" stroke-width="1.2" fill="none"/><path d="M1.5 3.5 6 6l4.5-2.5M6 6v5" stroke="${c}" stroke-width="1.1" fill="none"/>`,
-  "IoT & Embedded": (c) => `<rect x="3" y="3" width="6" height="6" rx="1" stroke="${c}" stroke-width="1.2" fill="none"/><path d="M4.5 1v2M7.5 1v2M4.5 9v2M7.5 9v2M1 4.5h2M1 7.5h2M9 4.5h2M9 7.5h2" stroke="${c}" stroke-width="1.2" stroke-linecap="round"/>`,
-  "Engineering & CFD": (c) => `<path d="M1 4c3-2 6-1 10 1M1 8c3-1 6 0 10 2" stroke="${c}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`,
-  "DevOps & Tools": (c) => `<circle cx="6" cy="6" r="2.2" stroke="${c}" stroke-width="1.2" fill="none"/><path d="M6 1v2M6 9v2M1 6h2M9 6h2M2.5 2.5l1.4 1.4M8.1 8.1l1.4 1.4M9.5 2.5 8.1 3.9M3.9 8.1 2.5 9.5" stroke="${c}" stroke-width="1.1" stroke-linecap="round"/>`,
 };
 
 function projectGlyph(kind, p) {
@@ -136,166 +111,98 @@ function projectGlyph(kind, p) {
   </g>`;
 }
 
-function renderHero(mode, p) {
-  const phrases = ["Android Systems", "Backend APIs", "IoT Telemetry", "Open Source"];
-  const phraseEls = phrases
-    .map(
-      (txt, idx) =>
-        `<text class="role-item r${idx}" x="0" y="0" fill="${p.text}" font-family="${MONO}" font-size="16" font-weight="500">${esc(txt)}</text>`
-    )
-    .join("\n    ");
-
-  const kpiRows = [
-    ["HANDLE", "@deekshudevang"],
-    ["REPOS", `${activity.ownRepos} owned · ${activity.publicRepos} public`],
-    ["LAST PUSH", activity.lastPushed],
-    ["FOCUS", "Android · FastAPI · TS · IoT"],
-  ];
-  const rowEls = kpiRows
-    .map(([k, v], i) => {
-      const ry = 70 + i * 23;
-      return `<text x="472" y="${ry}" fill="${p.muted}" font-family="${MONO}" font-size="10.5">${esc(k)}</text>
-  <text x="702" y="${ry}" text-anchor="end" fill="${p.text}" font-family="${MONO}" font-size="11" font-weight="500">${esc(v)}</text>`;
-    })
-    .join("\n  ");
-
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="206" viewBox="0 0 740 182" role="img" aria-label="Deekshith G — 3rd-Year B.E CSE Student: Android Systems, Backend APIs, IoT Telemetry, and Open Source, open to internships">
+/** Section 1: Animated Waving Gradient Header Banner (Zero outage, SMIL/CSS waves) */
+function renderBannerWave(mode, p) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="190" viewBox="0 0 840 190" role="img" aria-label="Deekshith G (@deekshudevang) — 3rd-Year B.E CSE Student: Android Systems, Backend APIs, IoT &amp; Open Source">
   <style>
-    .mesh { animation: meshDrift ${tokens.motion.meshDriftMs}ms ${EASE} infinite alternate; transform-origin: 540px 90px; }
-    .pulse { animation: pulseDot ${tokens.motion.pulseMs}ms ease-in-out infinite; }
-    .caret { animation: caretBlink 1.1s steps(2, start) infinite; }
-    .role-item { opacity: 0; animation: roleCycle ${tokens.motion.roleCycleMs}ms ${EASE} infinite; }
-    .r0 { animation-delay: 0s; }
-    .r1 { animation-delay: 2.5s; }
-    .r2 { animation-delay: 5s; }
-    .r3 { animation-delay: 7.5s; }
-    .static-role { opacity: 0; }
-    @keyframes meshDrift {
-      0% { transform: translate(0px, 0px) scale(1); }
-      100% { transform: translate(-14px, 6px) scale(1.05); }
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-    @keyframes caretBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    @keyframes roleCycle {
-      0% { opacity: 0; transform: translateY(5px); }
-      5%, 22% { opacity: 1; transform: translateY(0px); }
-      27%, 100% { opacity: 0; transform: translateY(-4px); }
-    }
+    .wave-a { animation: waveDriftA 9s ease-in-out infinite alternate; }
+    .wave-b { animation: waveDriftB 12s ease-in-out infinite alternate; }
+    .pulse { animation: pulseDot 2.2s ease-in-out infinite; }
+    @keyframes waveDriftA { 0% { transform: translateX(0px); } 100% { transform: translateX(-80px); } }
+    @keyframes waveDriftB { 0% { transform: translateX(-60px); } 100% { transform: translateX(20px); } }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     @media (prefers-reduced-motion: reduce) {
-      .mesh, .pulse, .caret, .role-item { animation: none !important; }
-      .role-item, .caret { opacity: 0 !important; }
-      .static-role { opacity: 1 !important; }
-      .pulse { opacity: 1 !important; }
+      .wave-a, .wave-b, .pulse { animation: none !important; transform: none !important; opacity: 1 !important; }
     }
   </style>
   <defs>
-    <radialGradient id="hero-glow-${mode}" cx="70%" cy="30%" r="60%">
-      <stop offset="0%" stop-color="${p.accent}" stop-opacity="0.16"/>
-      <stop offset="55%" stop-color="${p.secondary}" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="${p.surface}" stop-opacity="0"/>
-    </radialGradient>
-    <clipPath id="hero-clip-${mode}">
-      <rect x="0.5" y="0.5" width="739" height="181" rx="12"/>
+    <linearGradient id="hdr-bg-${mode}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${p.surface}"/>
+      <stop offset="65%" stop-color="${p.surface2}"/>
+      <stop offset="100%" stop-color="${p.accentSoft}"/>
+    </linearGradient>
+    <clipPath id="hdr-clip-${mode}">
+      <rect x="0.5" y="0.5" width="839" height="189" rx="14"/>
     </clipPath>
   </defs>
-  ${cardShell(740, 182, p, 12)}
-  <g clip-path="url(#hero-clip-${mode})">
-    <rect class="mesh" x="220" y="-30" width="560" height="260" fill="url(#hero-glow-${mode})"/>
-    <g stroke="${p.border}" stroke-width="1" opacity="0.32">
-      <line x1="454" y1="0" x2="454" y2="182"/>
-      <line x1="540" y1="0" x2="540" y2="182"/>
-      <line x1="630" y1="0" x2="630" y2="182"/>
-      <line x1="454" y1="60" x2="740" y2="60"/>
-      <line x1="454" y1="120" x2="740" y2="120"/>
+  <rect x="0.5" y="0.5" width="839" height="189" rx="14" fill="url(#hdr-bg-${mode})" stroke="${p.border}"/>
+  <line x1="16" y1="1.5" x2="824" y2="1.5" stroke="${p.specular}" stroke-opacity="${p.specularOpacity}"/>
+  <g clip-path="url(#hdr-clip-${mode})">
+    <g stroke="${p.border}" stroke-width="1" opacity="0.28">
+      <line x1="560" y1="0" x2="560" y2="190"/>
+      <line x1="660" y1="0" x2="660" y2="190"/>
+      <line x1="760" y1="0" x2="760" y2="190"/>
+      <line x1="480" y1="54" x2="840" y2="54"/>
+      <line x1="480" y1="108" x2="840" y2="108"/>
     </g>
+    <path class="wave-b" d="M-80 144 C 140 108, 360 178, 580 140 C 760 110, 880 156, 980 132 L 980 200 L -80 200 Z" fill="${p.accent}" fill-opacity="0.11"/>
+    <path class="wave-a" d="M-40 156 C 180 184, 420 124, 660 158 C 800 176, 890 136, 980 154 L 980 200 L -40 200 Z" fill="${p.accent}" fill-opacity="0.20"/>
+    <path d="M0 172 C 220 154, 460 182, 840 162 L 840 190 L 0 190 Z" fill="${p.bg0}" fill-opacity="0.45"/>
   </g>
-  <!-- Status Pill -->
-  <rect x="28" y="22" width="286" height="26" rx="13" fill="${p.surface2}" stroke="${p.borderStrong}"/>
-  <circle class="pulse" cx="44" cy="35" r="4" fill="${p.secondary}"/>
-  <text x="56" y="39" fill="${p.text}" font-family="${MONO}" font-size="11.5" font-weight="500">3rd-Year CSE · Open to internships</text>
-
-  <!-- Display Name & Cycling Specialty -->
-  <text x="28" y="94" fill="${p.text}" font-family="${SANS}" font-size="42" font-weight="600" letter-spacing="-1.3">Deekshith G</text>
-  <text x="28" y="130" fill="${p.accent}" font-family="${MONO}" font-size="16" font-weight="600">&gt;</text>
-  <g transform="translate(46, 130)">
-    ${phraseEls}
-    <rect class="caret" x="158" y="-12" width="7" height="15" rx="1" fill="${p.accent}"/>
-    <text class="static-role" x="0" y="0" fill="${p.text}" font-family="${MONO}" font-size="15.5" font-weight="500">Android · Backend · IoT · Open Source</text>
-  </g>
-  <text x="28" y="158" fill="${p.muted}" font-family="${MONO}" font-size="11.5">B.E Computer Science &amp; Engineering</text>
-
-  <!-- Right Instrument Telemetry Sub-Panel -->
-  <rect x="456" y="20" width="260" height="142" rx="10" fill="${p.bg0}" stroke="${p.borderStrong}"/>
-  <text x="472" y="40" fill="${p.accent}" font-family="${MONO}" font-size="10.5" font-weight="600" letter-spacing="1.1">SYSTEM // PROFILE</text>
-  <rect x="660" y="28" width="42" height="16" rx="8" fill="${p.secondarySoft}" stroke="${p.secondary}" stroke-opacity="0.4"/>
-  <text x="681" y="39" text-anchor="middle" fill="${p.secondary}" font-family="${MONO}" font-size="9.5" font-weight="600">LIVE</text>
-  <line x1="472" y1="50" x2="702" y2="50" stroke="${p.border}"/>
-  ${rowEls}
+  <rect x="28" y="24" width="286" height="26" rx="13" fill="${p.bg0}" stroke="${p.borderStrong}"/>
+  <circle class="pulse" cx="44" cy="37" r="4" fill="${p.secondary}"/>
+  <text x="56" y="41" fill="${p.text}" font-family="${MONO}" font-size="11.5" font-weight="500">3rd-Year CSE · Open to internships</text>
+  <text x="812" y="41" text-anchor="end" fill="${p.accent}" font-family="${MONO}" font-size="12" font-weight="600">@deekshudevang</text>
+  <text x="28" y="102" fill="${p.text}" font-family="${SANS}" font-size="44" font-weight="700" letter-spacing="-1.4">Deekshith G</text>
+  <text x="28" y="132" fill="${p.muted}" font-family="${MONO}" font-size="13">Android Systems · Backend APIs · IoT Telemetry · Open Source</text>
 </svg>`;
 }
 
-function renderSocialPill(s, p) {
-  const iconCol =
-    s.brandHex === "accent" ? p.accent : s.brandHex === "text" ? p.text : s.brandHex;
-  const handleSize = s.handle.length > 18 ? 9 : 10.5;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="204" height="48" viewBox="0 0 212 48" role="img" aria-label="${esc(s.label)} (${esc(s.handle)}) — clickable profile link">
-  ${cardShell(212, 48, p, 10)}
-  <rect x="1.5" y="11" width="2.5" height="26" rx="1.2" fill="${iconCol}"/>
-  ${SOCIAL_ICONS[s.id](iconCol)}
-  <text x="38" y="21" fill="${p.text}" font-family="${SANS}" font-size="13" font-weight="600">${esc(s.label)}</text>
-  <text x="38" y="36" fill="${p.muted}" font-family="${MONO}" font-size="${handleSize}">${esc(s.handle)}</text>
-  <rect x="180" y="12" width="22" height="24" rx="6" fill="${p.surface2}" stroke="${p.border}"/>
-  <text x="191" y="28" text-anchor="middle" fill="${p.accent}" font-family="${MONO}" font-size="12" font-weight="600">↗</text>
-</svg>`;
-}
-
-function renderAbout(p) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="484" height="176" viewBox="0 0 484 176" role="img" aria-label="About Deekshith G: 3rd-year B.E CSE student engineering offline-first Android apps, FastAPI and TypeScript backends, IoT telemetry, and 3D CAD tools">
-  ${cardShell(484, 176, p, 12)}
-  <text x="22" y="29" fill="${p.accent}" font-family="${MONO}" font-size="11.5" font-weight="600" letter-spacing="1.2">// ABOUT</text>
-  <rect x="378" y="15" width="84" height="20" rx="6" fill="${p.surface2}" stroke="${p.border}"/>
-  <text x="420" y="29" text-anchor="middle" fill="${p.muted}" font-family="${MONO}" font-size="10">CSE · YEAR 3</text>
-  <line x1="22" y1="42" x2="462" y2="42" stroke="${p.border}"/>
-  <text x="22" y="68" fill="${p.text}" font-family="${SANS}" font-size="14.5" font-weight="500">3rd-year B.E CSE student engineering offline-first Android</text>
-  <text x="22" y="90" fill="${p.text}" font-family="${SANS}" font-size="14.5" font-weight="500">apps, FastAPI &amp; TypeScript backends, IoT &amp; 3D CAD tools.</text>
-  <rect x="22" y="114" width="440" height="42" rx="8" fill="${p.bg0}" stroke="${p.border}"/>
-  <text x="34" y="131" fill="${p.accent}" font-family="${MONO}" font-size="10" font-weight="600" letter-spacing="0.8">ENGINEERING PRINCIPLES</text>
-  <text x="34" y="147" fill="${p.muted}" font-family="${MONO}" font-size="11">Tested codebases · Explicit failure modes · Clean diffs</text>
-</svg>`;
-}
-
-function renderNow(p) {
-  const rows = [
-    ["BUILDING", "Nexus-Support · Antigravity IDE", p.secondary],
-    ["LEARNING", "PostGIS · Distributed mesh · CFD", p.accent],
-    ["SEEKING", "SWE Internships · Open Source", p.text],
+/** Section 2: Animated Typing Tagline SVG (4 rotating lines + static reduced-motion fallback) */
+function renderTypingTagline(mode, p) {
+  const lines = [
+    "Building offline-first Android mesh & tactical incident systems",
+    "Engineering FastAPI, TypeScript & PostgreSQL/PostGIS backends",
+    "Bridging Arduino IoT telemetry with real-time ML alerts",
+    "Crafting 3D vehicle CAD configurators & OpenFOAM CFD pipelines",
   ];
-  const rowEls = rows
-    .map(([k, v, dotCol], i) => {
-      const y = 52 + i * 36;
-      return `<rect x="18" y="${y}" width="308" height="30" rx="6" fill="${p.bg0}" stroke="${p.border}"/>
-  <circle cx="31" cy="${y + 15}" r="3.2" fill="${dotCol}"/>
-  <text x="42" y="${y + 19}" fill="${p.muted}" font-family="${MONO}" font-size="10.5" font-weight="600">${esc(k)}</text>
-  <text x="316" y="${y + 19}" text-anchor="end" fill="${p.text}" font-family="${MONO}" font-size="11">${esc(v)}</text>`;
-    })
+  const lineEls = lines
+    .map(
+      (txt, idx) =>
+        `<text class="t-line l${idx}" x="52" y="29" fill="${p.text}" font-family="${MONO}" font-size="13.5" font-weight="500">${esc(txt)}</text>`
+    )
     .join("\n  ");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="344" height="176" viewBox="0 0 344 176" role="img" aria-label="Current status: building Nexus-Support and Antigravity Mobile IDE, learning PostGIS and CFD, seeking SWE internships and open source">
-  ${cardShell(344, 176, p, 12)}
-  <text x="20" y="29" fill="${p.accent}" font-family="${MONO}" font-size="11.5" font-weight="600" letter-spacing="1.2">// NOW</text>
-  <rect x="266" y="15" width="58" height="20" rx="10" fill="${p.secondarySoft}" stroke="${p.secondary}" stroke-opacity="0.45"/>
-  <text x="295" y="28.5" text-anchor="middle" fill="${p.secondary}" font-family="${MONO}" font-size="10" font-weight="600">ACTIVE</text>
-  <line x1="20" y1="42" x2="324" y2="42" stroke="${p.border}"/>
-  ${rowEls}
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="46" viewBox="0 0 840 46" role="img" aria-label="Rotating specialties: Building offline-first Android mesh systems; Engineering FastAPI, TypeScript and PostGIS backends; Bridging IoT telemetry with ML alerts; Crafting 3D CAD and OpenFOAM CFD tools">
+  <style>
+    .t-line { opacity: 0; animation: lineCycle 12s ${EASE} infinite; }
+    .l0 { animation-delay: 0s; }
+    .l1 { animation-delay: 3s; }
+    .l2 { animation-delay: 6s; }
+    .l3 { animation-delay: 9s; }
+    .caret { animation: blink 1s steps(2, start) infinite; }
+    .t-static { opacity: 0; }
+    @keyframes lineCycle {
+      0% { opacity: 0; transform: translateY(5px); }
+      4%, 22% { opacity: 1; transform: translateY(0px); }
+      26%, 100% { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .t-line, .caret { animation: none !important; opacity: 0 !important; }
+      .t-static { opacity: 1 !important; }
+    }
+  </style>
+  ${cardShell(840, 46, p, 10)}
+  <rect x="14" y="11" width="24" height="24" rx="6" fill="${p.bg0}" stroke="${p.border}"/>
+  <text x="26" y="27.5" text-anchor="middle" fill="${p.accent}" font-family="${MONO}" font-size="13" font-weight="700">&gt;_</text>
+  ${lineEls}
+  <text class="t-static" x="52" y="29" fill="${p.text}" font-family="${MONO}" font-size="13">Offline-first Android · FastAPI &amp; TS Backends · IoT Telemetry · 3D/CFD</text>
+  <rect class="caret" x="814" y="15" width="7" height="16" rx="1.5" fill="${p.accent}"/>
 </svg>`;
 }
 
+/** Section 5: 2-Column Repo Pin Card */
 function renderProjectCard(proj, idx, p) {
   const delay = idx * tokens.motion.staggerMs;
   let cx = 20;
@@ -317,21 +224,10 @@ function renderProjectCard(proj, idx, p) {
     .pulse-ring { animation: ringPulse 2.6s ease-out infinite; transform-origin: 35px 12px; }
     .pulse-dot { animation: dotBlink 1.8s ease-in-out infinite; }
     .flow-dash { animation: dashMove 3s linear infinite; }
-    @keyframes fadeUp {
-      0% { opacity: 0; transform: translateY(6px); }
-      100% { opacity: 1; transform: translateY(0px); }
-    }
-    @keyframes ringPulse {
-      0% { transform: scale(0.75); opacity: 0.7; }
-      100% { transform: scale(1.45); opacity: 0; }
-    }
-    @keyframes dotBlink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
-    }
-    @keyframes dashMove {
-      to { stroke-dashoffset: -18; }
-    }
+    @keyframes fadeUp { 0% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: translateY(0px); } }
+    @keyframes ringPulse { 0% { transform: scale(0.75); opacity: 0.7; } 100% { transform: scale(1.45); opacity: 0; } }
+    @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+    @keyframes dashMove { to { stroke-dashoffset: -18; } }
     @media (prefers-reduced-motion: reduce) {
       .card { opacity: 1 !important; animation: none !important; transform: none !important; }
       .pulse-ring, .pulse-dot, .flow-dash { animation: none !important; }
@@ -350,104 +246,9 @@ function renderProjectCard(proj, idx, p) {
 </svg>`;
 }
 
-function renderTechMap(p) {
-  const W = 840;
-  const OUTER_PAD = 24;
-  const COL_W = 390;
-  const COL_GAP = 12;
-  const CHIP_H = 23;
-  const CHIP_GAP = 6;
-  const ROW_STEP = 28;
-  const SUB_PAD = 14;
-
-  // Layout helper: measures & renders a sub-card box with icon, count badge & chips
-  function buildSubCard(grp, x0, y0) {
-    const innerMaxX = x0 + COL_W - SUB_PAD;
-    let cy = y0 + 38;
-    let cx = x0 + SUB_PAD;
-    const chipEls = [];
-    for (const item of grp.items) {
-      const dotCol = TECH_COLORS[item] || null;
-      const dotExtra = dotCol ? 10 : 0;
-      const cw = Math.round(item.length * 6.5 + 16 + dotExtra);
-      if (cx + cw > innerMaxX) {
-        cx = x0 + SUB_PAD;
-        cy += ROW_STEP;
-      }
-      const tx = dotCol ? cx + 16 : cx + cw / 2;
-      const anchor = dotCol ? "" : ' text-anchor="middle"';
-      const dotEl = dotCol ? `<circle cx="${cx + 9}" cy="${cy + 11.5}" r="2.6" fill="${dotCol}"/>` : "";
-      chipEls.push(
-        `<rect x="${cx}" y="${cy}" width="${cw}" height="${CHIP_H}" rx="6" fill="${p.surface2}" stroke="${p.border}"/>` +
-          dotEl +
-          `<text x="${tx}" y="${cy + 15.5}"${anchor} fill="${p.text}" font-family="${MONO}" font-size="11">${esc(item)}</text>`
-      );
-      cx += cw + CHIP_GAP;
-    }
-    const cardH = cy + CHIP_H + SUB_PAD - y0;
-    const iconFn = CAT_ICONS[grp.name] || (() => "");
-    const svg = `<rect x="${x0}" y="${y0}" width="${COL_W}" height="${cardH}" rx="10" fill="${p.bg0}" stroke="${p.border}"/>
-  <g transform="translate(${x0 + SUB_PAD}, ${y0 + 13})">${iconFn(p.accent)}</g>
-  <text x="${x0 + SUB_PAD + 18}" y="${y0 + 23}" fill="${p.accent}" font-family="${MONO}" font-size="11" font-weight="600" letter-spacing="0.7">${esc(grp.name.toUpperCase())}</text>
-  <text x="${x0 + COL_W - SUB_PAD}" y="${y0 + 23}" text-anchor="end" fill="${p.muted}" font-family="${MONO}" font-size="10.5">${String(grp.items.length).padStart(2, "0")}</text>
-  <line x1="${x0 + SUB_PAD}" y1="${y0 + 31}" x2="${x0 + COL_W - SUB_PAD}" y2="${y0 + 31}" stroke="${p.border}"/>
-  ${chipEls.join("\n  ")}`;
-    return { svg, cardH };
-  }
-
-  // Balance left vs right columns symmetrically:
-  // Left: Languages(0), Android & Mobile(1), IoT & Embedded(4), Engineering & CFD(5)
-  // Right: Backend & Databases(2), Web, 3D & Graphics(3), DevOps & Tools(6)
-  const leftIdx = [0, 1, 4, 5];
-  const rightIdx = [2, 3, 6];
-  const parts = [];
-
-  let ly = 56;
-  for (const idx of leftIdx) {
-    const res = buildSubCard(stack.productionGroups[idx], OUTER_PAD, ly);
-    parts.push(res.svg);
-    ly += res.cardH + 10;
-  }
-
-  let ry = 56;
-  const rx0 = OUTER_PAD + COL_W + COL_GAP;
-  for (const idx of rightIdx) {
-    const res = buildSubCard(stack.productionGroups[idx], rx0, ry);
-    parts.push(res.svg);
-    ry += res.cardH + 10;
-  }
-
-  // Exploring footer bar
-  const expY = Math.max(ly, ry) + 4;
-  const expW = W - OUTER_PAD * 2;
-  let ex = OUTER_PAD + 14;
-  const expChips = [];
-  for (const item of stack.exploring.items) {
-    const cw = Math.round(item.length * 6.8 + 18);
-    expChips.push(
-      `<rect x="${ex}" y="${expY + 34}" width="${cw}" height="${CHIP_H}" rx="6" fill="${p.surface2}" stroke="${p.borderStrong}" stroke-dasharray="3 2"/>` +
-        `<text x="${ex + cw / 2}" y="${expY + 49.5}" text-anchor="middle" fill="${p.muted}" font-family="${MONO}" font-size="11">${esc(item)}</text>`
-    );
-    ex += cw + 8;
-  }
-  const expH = 70;
-  parts.push(`<rect x="${OUTER_PAD}" y="${expY}" width="${expW}" height="${expH}" rx="10" fill="${p.bg0}" stroke="${p.borderStrong}" stroke-dasharray="4 3"/>
-  <text x="${OUTER_PAD + 14}" y="${expY + 21}" fill="${p.muted}" font-family="${MONO}" font-size="10.5" font-weight="600" letter-spacing="0.8">${esc(stack.exploring.name.toUpperCase())}</text>
-  ${expChips.join("\n  ")}`);
-
-  const H = expY + expH + 20;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Verified tech stack Bento matrix grouped across Languages, Android and Mobile, Backend and Databases, Web, 3D and Graphics, IoT and Embedded, Engineering and CFD, DevOps and Tools, plus Currently Exploring">
-  ${cardShell(W, H, p, 12)}
-  <text x="${OUTER_PAD}" y="30" fill="${p.accent}" font-family="${MONO}" font-size="12" font-weight="600" letter-spacing="1.2">// VERIFIED TECH STACK</text>
-  <rect x="${W - OUTER_PAD - 216}" y="15" width="216" height="22" rx="6" fill="${p.bg0}" stroke="${p.border}"/>
-  <text x="${W - OUTER_PAD - 108}" y="29.5" text-anchor="middle" fill="${p.muted}" font-family="${MONO}" font-size="10.5">EVIDENCE-SCANNED · 20 REPOS</text>
-  <line x1="${OUTER_PAD}" y1="44" x2="${W - OUTER_PAD}" y2="44" stroke="${p.border}"/>
-  ${parts.join("\n  ")}
-</svg>`;
-}
-
-function renderActivity(p) {
-  const stats = [
+/** Section 6a: Stats Card (414 x 186) */
+function renderStatsPanel(p) {
+  const kpis = [
     ["PUBLIC REPOS", String(activity.publicRepos), p.accent],
     ["OWNED REPOS", String(activity.ownRepos), p.secondary],
     ["TOTAL STARS", String(activity.stars), p.accent],
@@ -459,25 +260,79 @@ function renderActivity(p) {
       p.secondary,
     ],
   ];
-  const statCells = stats
-    .map(([lbl, val, ruleCol], i) => {
-      const col = i % 2;
-      const row = Math.floor(i / 2);
-      const sx = 24 + col * 176;
-      const sy = 58 + row * 68;
-      return `<rect x="${sx}" y="${sy}" width="166" height="60" rx="8" fill="${p.bg0}" stroke="${p.border}"/>
-  <line x1="${sx + 10}" y1="${sy + 1.5}" x2="${sx + 46}" y2="${sy + 1.5}" stroke="${ruleCol}" stroke-width="2" stroke-linecap="round"/>
-  <text x="${sx + 14}" y="${sy + 21}" fill="${p.muted}" font-family="${MONO}" font-size="10.5">${esc(lbl)}</text>
-  <text x="${sx + 14}" y="${sy + 48}" fill="${p.text}" font-family="${MONO}" font-size="24" font-weight="600">${esc(val)}</text>`;
+  const tiles = kpis
+    .map(([lbl, val, col], i) => {
+      const c = i % 2;
+      const r = Math.floor(i / 2);
+      const x = 20 + c * 190;
+      const y = 52 + r * 60;
+      return `<rect x="${x}" y="${y}" width="182" height="52" rx="8" fill="${p.bg0}" stroke="${p.border}"/>
+  <line x1="${x + 10}" y1="${y + 1.5}" x2="${x + 42}" y2="${y + 1.5}" stroke="${col}" stroke-width="2" stroke-linecap="round"/>
+  <text x="${x + 14}" y="${y + 19}" fill="${p.muted}" font-family="${MONO}" font-size="10">${esc(lbl)}</text>
+  <text x="${x + 14}" y="${y + 42}" fill="${p.text}" font-family="${MONO}" font-size="22" font-weight="600">${esc(val)}</text>`;
     })
     .join("\n  ");
 
-  const panelX = 392;
-  const panelW = 424;
-  const barX = panelX + 20;
-  const barY = 92;
-  const barW = panelW - 40;
-  const barH = 10;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="414" height="186" viewBox="0 0 414 186" role="img" aria-label="GitHub Stats for ${esc(activity.username)}: ${activity.publicRepos} public repos, ${activity.ownRepos} owned repos, ${activity.stars} stars">
+  ${cardShell(414, 186, p, 12)}
+  <text x="20" y="28" fill="${p.accent}" font-family="${MONO}" font-size="11.5" font-weight="600" letter-spacing="1.1">// GITHUB STATS</text>
+  <text x="394" y="28" text-anchor="end" fill="${p.muted}" font-family="${MONO}" font-size="10">${esc(activity.fetchedAt)}</text>
+  <line x1="20" y1="40" x2="394" y2="40" stroke="${p.border}"/>
+  ${tiles}
+</svg>`;
+}
+
+/** Section 6b: Streak / Cadence Telemetry Card (414 x 186) — zero fabricated streaks */
+function renderStreakPanel(p) {
+  const hasCal = activity.currentStreak !== null && activity.longestStreak !== null;
+  const mainLabel = hasCal ? "CURRENT STREAK" : "ACTIVE DAYS (RECENT)";
+  const mainVal = hasCal
+    ? `${activity.currentStreak}d`
+    : `${activity.activeEventDays ?? "--"}d`;
+  const sideLabel = hasCal ? "LONGEST STREAK" : "FOLLOWERS";
+  const sideVal = hasCal ? `${activity.longestStreak}d` : String(activity.followers);
+  const footLabel = hasCal ? "YEAR CONTRIBUTIONS" : "LATEST PUSH DATE";
+  const footVal = hasCal
+    ? String(activity.totalYearContributions)
+    : activity.lastPushed;
+
+  const days = (activity.dailyActivity || []).slice(-14);
+  const maxC = Math.max(1, ...days.map((d) => d.count));
+  const bars = days
+    .map((d, i) => {
+      const bx = 20 + i * 26.8;
+      const barH = d.count === 0 ? 4 : Math.max(8, Math.round((d.count / maxC) * 32));
+      const by = 166 - barH;
+      const fill = d.count === 0 ? p.border : d.count >= maxC * 0.6 ? p.secondary : p.accent;
+      return `<rect x="${bx.toFixed(1)}" y="${by}" width="18" height="${barH}" rx="3" fill="${fill}" opacity="${d.count === 0 ? "0.45" : "0.95"}"/>`;
+    })
+    .join("");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="414" height="186" viewBox="0 0 414 186" role="img" aria-label="GitHub Commit Cadence and Streak Telemetry for ${esc(activity.username)}">
+  ${cardShell(414, 186, p, 12)}
+  <text x="20" y="28" fill="${p.accent}" font-family="${MONO}" font-size="11.5" font-weight="600" letter-spacing="1.1">// COMMIT CADENCE</text>
+  <text x="394" y="28" text-anchor="end" fill="${p.muted}" font-family="${MONO}" font-size="10">LAST 14 DAYS</text>
+  <line x1="20" y1="40" x2="394" y2="40" stroke="${p.border}"/>
+  <rect x="20" y="52" width="118" height="58" rx="8" fill="${p.bg0}" stroke="${p.border}"/>
+  <text x="32" y="70" fill="${p.muted}" font-family="${MONO}" font-size="9.5">${esc(mainLabel)}</text>
+  <text x="32" y="96" fill="${p.secondary}" font-family="${MONO}" font-size="22" font-weight="700">${esc(mainVal)}</text>
+  <rect x="148" y="52" width="112" height="58" rx="8" fill="${p.bg0}" stroke="${p.border}"/>
+  <text x="160" y="70" fill="${p.muted}" font-family="${MONO}" font-size="9.5">${esc(sideLabel)}</text>
+  <text x="160" y="96" fill="${p.text}" font-family="${MONO}" font-size="22" font-weight="600">${esc(sideVal)}</text>
+  <rect x="270" y="52" width="124" height="58" rx="8" fill="${p.bg0}" stroke="${p.border}"/>
+  <text x="282" y="70" fill="${p.muted}" font-family="${MONO}" font-size="9.5">${esc(footLabel)}</text>
+  <text x="282" y="95" fill="${p.accent}" font-family="${MONO}" font-size="13.5" font-weight="600">${esc(footVal)}</text>
+  <text x="20" y="127" fill="${p.muted}" font-family="${MONO}" font-size="9.5">DAILY EVENT INTENSITY</text>
+  ${bars}
+</svg>`;
+}
+
+/** Section 6c: Top Languages Card (840 x 146) */
+function renderTopLangs(p) {
+  const barX = 24;
+  const barY = 56;
+  const barW = 792;
+  const barH = 12;
   const totalPct = activity.languages.reduce((s, l) => s + l.pct, 0) || 100;
   let cursor = barX;
   const barSegs = activity.languages
@@ -495,60 +350,121 @@ function renderActivity(p) {
 
   const legend = activity.languages
     .map((l, idx) => {
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const lx = barX + col * 198;
-      const ly = 124 + row * 22;
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const lx = 24 + col * 270;
+      const ly = 96 + row * 26;
       const fill = TECH_COLORS[l.name] || p.accent;
-      return `<circle cx="${lx + 5}" cy="${ly - 4}" r="4" fill="${fill}"/>
-  <text x="${lx + 15}" y="${ly}" fill="${p.text}" font-family="${SANS}" font-size="12.5" font-weight="500">${esc(l.name)}</text>
-  <text x="${lx + 182}" y="${ly}" text-anchor="end" fill="${p.muted}" font-family="${MONO}" font-size="12">${l.pct.toFixed(1)}%</text>`;
+      return `<circle cx="${lx + 5}" cy="${ly - 4}" r="4.2" fill="${fill}"/>
+  <text x="${lx + 16}" y="${ly}" fill="${p.text}" font-family="${SANS}" font-size="13" font-weight="500">${esc(l.name)}</text>
+  <text x="${lx + 242}" y="${ly}" text-anchor="end" fill="${p.muted}" font-family="${MONO}" font-size="12.5">${l.pct.toFixed(1)}%</text>`;
     })
     .join("\n  ");
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="214" viewBox="0 0 840 214" role="img" aria-label="GitHub Activity for ${esc(activity.username)}: ${activity.publicRepos} public repos, ${activity.ownRepos} owned repos, ${activity.stars} stars, top languages by byte volume">
-  <defs>
-    <clipPath id="act-bar-clip">
-      <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="5"/>
-    </clipPath>
-  </defs>
-  ${cardShell(840, 214, p, 12)}
-  <text x="24" y="30" fill="${p.accent}" font-family="${MONO}" font-size="12" font-weight="600" letter-spacing="1.2">// GITHUB ACTIVITY</text>
-  <text x="816" y="30" text-anchor="end" fill="${p.muted}" font-family="${MONO}" font-size="11">Last push: ${esc(activity.lastPushed)} · Synced ${esc(activity.fetchedAt)}</text>
-  <line x1="24" y1="44" x2="816" y2="44" stroke="${p.border}"/>
-  ${statCells}
-  <rect x="${panelX}" y="58" width="${panelW}" height="128" rx="8" fill="${p.bg0}" stroke="${p.border}"/>
-  <text x="${barX}" y="79" fill="${p.muted}" font-family="${MONO}" font-size="10.5" font-weight="600" letter-spacing="0.8">LANGUAGE VOLUME (OWNED REPOS)</text>
-  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="5" fill="${p.track}"/>
-  <g clip-path="url(#act-bar-clip)">${barSegs}</g>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="146" viewBox="0 0 840 146" role="img" aria-label="Top Languages by byte volume across ${activity.ownRepos} owned repos">
+  <defs><clipPath id="tl-clip"><rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="6"/></clipPath></defs>
+  ${cardShell(840, 146, p, 12)}
+  <text x="24" y="29" fill="${p.accent}" font-family="${MONO}" font-size="11.5" font-weight="600" letter-spacing="1.1">// TOP LANGUAGES</text>
+  <text x="816" y="29" text-anchor="end" fill="${p.muted}" font-family="${MONO}" font-size="10.5">ACROSS ${activity.ownRepos} OWNED REPOS (EXCLUDING FORKS)</text>
+  <line x1="24" y1="42" x2="816" y2="42" stroke="${p.border}"/>
+  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="6" fill="${p.track}"/>
+  <g clip-path="url(#tl-clip)">${barSegs}</g>
   ${legend}
 </svg>`;
 }
 
-function renderContact(p) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="100" viewBox="0 0 840 100" role="img" aria-label="Connect with Deekshith G for SWE internships, mobile and systems engineering, or open-source collaboration">
-  ${cardShell(840, 100, p, 12)}
-  <text x="24" y="32" fill="${p.accent}" font-family="${MONO}" font-size="12" font-weight="600" letter-spacing="1.2">// CONNECT</text>
-  <rect x="652" y="18" width="164" height="22" rx="11" fill="${p.secondarySoft}" stroke="${p.secondary}" stroke-opacity="0.45"/>
-  <text x="734" y="32.5" text-anchor="middle" fill="${p.secondary}" font-family="${MONO}" font-size="10.5" font-weight="600">IST (UTC+5:30) · OPEN</text>
-  <line x1="24" y1="46" x2="816" y2="46" stroke="${p.border}"/>
-  <text x="24" y="74" fill="${p.text}" font-family="${SANS}" font-size="15" font-weight="500">Open to SWE internships, mobile &amp; systems roles, and open-source collaboration.</text>
+/** Section 6d: Smooth Spline Activity Graph (840 x 210) */
+function renderActivityGraph(mode, p) {
+  const days = (activity.dailyActivity || []).length
+    ? activity.dailyActivity
+    : [{ date: activity.fetchedAt, count: 0 }];
+  const padL = 46;
+  const padR = 28;
+  const padT = 56;
+  const plotW = 840 - padL - padR;
+  const plotH = 114;
+  const baseY = padT + plotH;
+  const maxVal = Math.max(4, ...days.map((d) => d.count));
+
+  const pts = days.map((d, i) => {
+    const x = days.length === 1 ? padL + plotW / 2 : padL + (i / (days.length - 1)) * plotW;
+    const y = baseY - (d.count / maxVal) * (plotH - 12);
+    return { x, y, ...d };
+  });
+
+  // Smooth cubic spline path
+  let linePath = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i];
+    const p1 = pts[i + 1];
+    const cx = ((p0.x + p1.x) / 2).toFixed(1);
+    linePath += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+  }
+  const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} ${baseY} L ${pts[0].x.toFixed(1)} ${baseY} Z`;
+
+  const gridLines = [0, 0.5, 1]
+    .map((f) => {
+      const gy = baseY - f * (plotH - 12);
+      const val = Math.round(f * maxVal);
+      return `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${padL + plotW}" y2="${gy.toFixed(1)}" stroke="${p.border}" stroke-dasharray="${f === 0 ? "none" : "3 3"}"/>
+  <text x="${padL - 8}" y="${(gy + 3.5).toFixed(1)}" text-anchor="end" fill="${p.muted}" font-family="${MONO}" font-size="10">${val}</text>`;
+    })
+    .join("\n  ");
+
+  const dots = pts
+    .map((pt, i) => {
+      const isPeak = pt.count > 0 && pt.count === Math.max(...pts.map((q) => q.count));
+      const label = (i % 3 === 0 && i < pts.length - 2) || i === pts.length - 1
+        ? `<text x="${pt.x.toFixed(1)}" y="${baseY + 18}" text-anchor="middle" fill="${p.muted}" font-family="${MONO}" font-size="10">${pt.date.slice(5)}</text>`
+        : "";
+      const peakLbl = isPeak
+        ? `<text x="${pt.x.toFixed(1)}" y="${Math.max(padT + 8, pt.y - 9).toFixed(1)}" text-anchor="middle" fill="${p.secondary}" font-family="${MONO}" font-size="10" font-weight="600">${pt.count}</text>`
+        : "";
+      return `${label}${peakLbl}<circle cx="${pt.x.toFixed(1)}" cy="${pt.y.toFixed(1)}" r="${isPeak ? 4.2 : 3}" fill="${isPeak ? p.secondary : p.accent}" stroke="${p.surface}" stroke-width="1.5"/>`;
+    })
+    .join("\n  ");
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="210" viewBox="0 0 840 210" role="img" aria-label="14-day GitHub activity spline graph for ${esc(activity.username)} showing commit and event density">
+  <defs>
+    <linearGradient id="ag-fill-${mode}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${p.accent}" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="${p.accent}" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  ${cardShell(840, 210, p, 12)}
+  <text x="24" y="29" fill="${p.accent}" font-family="${MONO}" font-size="11.5" font-weight="600" letter-spacing="1.1">// ACTIVITY GRAPH</text>
+  <text x="816" y="29" text-anchor="end" fill="${p.muted}" font-family="${MONO}" font-size="10.5">14-DAY COMMIT / EVENT INTENSITY</text>
+  <line x1="24" y1="42" x2="816" y2="42" stroke="${p.border}"/>
+  ${gridLines}
+  <path d="${areaPath}" fill="url(#ag-fill-${mode})"/>
+  <path d="${linePath}" fill="none" stroke="${p.accent}" stroke-width="2.2" stroke-linecap="round"/>
+  ${dots}
 </svg>`;
 }
 
+/** Section 9: Connect Social Pill */
+function renderSocialPill(s, p) {
+  const iconCol =
+    s.brandHex === "accent" ? p.accent : s.brandHex === "text" ? p.text : s.brandHex;
+  const handleSize = s.handle.length > 18 ? 9 : 10.5;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="204" height="48" viewBox="0 0 212 48" role="img" aria-label="${esc(s.label)} (${esc(s.handle)}) — clickable link">
+  ${cardShell(212, 48, p, 10)}
+  <rect x="1.5" y="11" width="2.5" height="26" rx="1.2" fill="${iconCol}"/>
+  ${SOCIAL_ICONS[s.id](iconCol)}
+  <text x="38" y="21" fill="${p.text}" font-family="${SANS}" font-size="13" font-weight="600">${esc(s.label)}</text>
+  <text x="38" y="36" fill="${p.muted}" font-family="${MONO}" font-size="${handleSize}">${esc(s.handle)}</text>
+  <rect x="180" y="12" width="22" height="24" rx="6" fill="${p.surface2}" stroke="${p.border}"/>
+  <text x="191" y="28" text-anchor="middle" fill="${p.accent}" font-family="${MONO}" font-size="12" font-weight="600">↗</text>
+</svg>`;
+}
+
+/** Animated Precision Divider */
 function renderDivider(mode, p) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="12" viewBox="0 0 840 12" role="presentation" aria-hidden="true">
   <style>
     .sweep { animation: sweepLine ${tokens.motion.dividerMs}ms linear infinite; }
-    @keyframes sweepLine {
-      0% { transform: translateX(-140px); opacity: 0; }
-      15% { opacity: 0.9; }
-      85% { opacity: 0.9; }
-      100% { transform: translateX(840px); opacity: 0; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .sweep { animation: none !important; opacity: 0 !important; }
-    }
+    @keyframes sweepLine { 0% { transform: translateX(-140px); opacity: 0; } 15% { opacity: 0.9; } 85% { opacity: 0.9; } 100% { transform: translateX(840px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .sweep { animation: none !important; opacity: 0 !important; } }
   </style>
   <defs>
     <linearGradient id="div-grad-${mode}" x1="0" x2="1" y1="0" y2="0">
@@ -556,31 +472,75 @@ function renderDivider(mode, p) {
       <stop offset="50%" stop-color="${p.accent}" stop-opacity="0.95"/>
       <stop offset="100%" stop-color="${p.accent}" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="div-clip-${mode}">
-      <rect x="0" y="5" width="840" height="2"/>
-    </clipPath>
+    <clipPath id="div-clip-${mode}"><rect x="0" y="5" width="840" height="2"/></clipPath>
   </defs>
   <line x1="0" y1="6" x2="840" y2="6" stroke="${p.border}" stroke-width="1"/>
-  <g clip-path="url(#div-clip-${mode})">
-    <rect class="sweep" x="0" y="5" width="140" height="2" fill="url(#div-grad-${mode})"/>
+  <g clip-path="url(#div-clip-${mode})"><rect class="sweep" x="0" y="5" width="140" height="2" fill="url(#div-grad-${mode})"/></g>
+</svg>`;
+}
+
+/** Section 10: Animated Waving Footer Matching Header */
+function renderFooterWave(mode, p) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="106" viewBox="0 0 840 106" role="img" aria-label="Closing banner: Deekshith G — Open to internships and open-source collaboration">
+  <style>
+    .f-wave-a { animation: fwA 10s ease-in-out infinite alternate; }
+    .f-wave-b { animation: fwB 13s ease-in-out infinite alternate; }
+    @keyframes fwA { 0% { transform: translateX(0px); } 100% { transform: translateX(-70px); } }
+    @keyframes fwB { 0% { transform: translateX(-50px); } 100% { transform: translateX(25px); } }
+    @media (prefers-reduced-motion: reduce) { .f-wave-a, .f-wave-b { animation: none !important; transform: none !important; } }
+  </style>
+  <defs>
+    <linearGradient id="ftr-bg-${mode}" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="${p.surface}"/>
+      <stop offset="70%" stop-color="${p.surface2}"/>
+      <stop offset="100%" stop-color="${p.accentSoft}"/>
+    </linearGradient>
+    <clipPath id="ftr-clip-${mode}"><rect x="0.5" y="0.5" width="839" height="105" rx="14"/></clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="839" height="105" rx="14" fill="url(#ftr-bg-${mode})" stroke="${p.border}"/>
+  <g clip-path="url(#ftr-clip-${mode})">
+    <path class="f-wave-b" d="M-80 28 C 160 60, 420 4, 680 34 C 820 50, 900 18, 980 34 L 980 0 L -80 0 Z" fill="${p.accent}" fill-opacity="0.12"/>
+    <path class="f-wave-a" d="M-40 18 C 200 0, 440 46, 700 18 C 820 4, 900 28, 980 14 L 980 0 L -40 0 Z" fill="${p.accent}" fill-opacity="0.20"/>
   </g>
+  <text x="28" y="64" fill="${p.text}" font-family="${SANS}" font-size="14.5" font-weight="600">Thanks for visiting — let&apos;s build resilient software.</text>
+  <text x="28" y="84" fill="${p.muted}" font-family="${MONO}" font-size="11">Precision Cyan theme · Generated via tokens.json &amp; GitHub Actions · Synced ${esc(activity.fetchedAt)}</text>
 </svg>`;
 }
 
 for (const [mode, palette] of Object.entries(tokens.themes)) {
-  writeSvg(`hero-${mode}.svg`, renderHero(mode, palette));
-  for (const s of socials) {
-    writeSvg(`social-${s.id}-${mode}.svg`, renderSocialPill(s, palette));
-  }
-  writeSvg(`about-${mode}.svg`, renderAbout(palette));
-  writeSvg(`now-${mode}.svg`, renderNow(palette));
+  writeSvg(`banner-wave-${mode}.svg`, renderBannerWave(mode, palette));
+  writeSvg(`typing-${mode}.svg`, renderTypingTagline(mode, palette));
   projects.forEach((proj, idx) => {
     writeSvg(`project-${proj.slug}-${mode}.svg`, renderProjectCard(proj, idx, palette));
   });
-  writeSvg(`tech-map-${mode}.svg`, renderTechMap(palette));
-  writeSvg(`activity-${mode}.svg`, renderActivity(palette));
-  writeSvg(`contact-${mode}.svg`, renderContact(palette));
+  writeSvg(`stats-panel-${mode}.svg`, renderStatsPanel(palette));
+  writeSvg(`streak-panel-${mode}.svg`, renderStreakPanel(palette));
+  writeSvg(`top-langs-${mode}.svg`, renderTopLangs(palette));
+  writeSvg(`activity-graph-${mode}.svg`, renderActivityGraph(mode, palette));
+  for (const s of socials) {
+    writeSvg(`social-${s.id}-${mode}.svg`, renderSocialPill(s, palette));
+  }
   writeSvg(`divider-${mode}.svg`, renderDivider(mode, palette));
+  writeSvg(`footer-wave-${mode}.svg`, renderFooterWave(mode, palette));
 }
 
-console.log("Built all enhanced dark/light SVGs into assets/ from tokens.json + data/*.json");
+// Auto-update Section 8 recent activity markers inside README.md when present
+const readmePath = path.join(ROOT, "README.md");
+if (fs.existsSync(readmePath) && Array.isArray(activity.recentEvents) && activity.recentEvents.length) {
+  const readme = fs.readFileSync(readmePath, "utf8");
+  const startMark = "<!--RECENT_ACTIVITY:START-->";
+  const endMark = "<!--RECENT_ACTIVITY:END-->";
+  if (readme.includes(startMark) && readme.includes(endMark)) {
+    const rows = activity.recentEvents
+      .map((ev) => `- \`${ev.date}\` — ${ev.action} [${ev.repo}](${ev.url})`)
+      .join("\n");
+    const block = `${startMark}\n${rows}\n${endMark}`;
+    const updated = readme.replace(
+      new RegExp(`${startMark}[\\s\\S]*?${endMark}`),
+      block
+    );
+    fs.writeFileSync(readmePath, updated, "utf8");
+  }
+}
+
+console.log("Built 10-section dark/light SVGs into assets/ and updated recent activity log.");

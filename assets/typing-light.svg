@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="46" viewBox="0 0 840 46" role="img" aria-label="Rotating specialties: Building offline-first Android mesh systems; Engineering FastAPI, TypeScript and PostGIS backends; Bridging IoT telemetry with ML alerts; Crafting 3D CAD and OpenFOAM CFD tools">
+  <style>
+    .t-line { opacity: 0; animation: lineCycle 12s cubic-bezier(.2,.8,.2,1) infinite; }
+    .l0 { animation-delay: 0s; }
+    .l1 { animation-delay: 3s; }
+    .l2 { animation-delay: 6s; }
+    .l3 { animation-delay: 9s; }
+    .caret { animation: blink 1s steps(2, start) infinite; }
+    .t-static { opacity: 0; }
+    @keyframes lineCycle {
+      0% { opacity: 0; transform: translateY(5px); }
+      4%, 22% { opacity: 1; transform: translateY(0px); }
+      26%, 100% { opacity: 0; transform: translateY(-4px); }
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      .t-line, .caret { animation: none !important; opacity: 0 !important; }
+      .t-static { opacity: 1 !important; }
+    }
+  </style>
+  <rect x="0.5" y="0.5" width="839" height="45" rx="10" fill="#f6f8fb" stroke="#d1d8e0"/>
+  <line x1="12" y1="1.5" x2="828" y2="1.5" stroke="#ffffff" stroke-opacity="0.75"/>
+  <rect x="14" y="11" width="24" height="24" rx="6" fill="#ffffff" stroke="#d1d8e0"/>
+  <text x="26" y="27.5" text-anchor="middle" fill="#0369a1" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13" font-weight="700">&gt;_</text>
+  <text class="t-line l0" x="52" y="29" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13.5" font-weight="500">Building offline-first Android mesh &amp; tactical incident systems</text>
+  <text class="t-line l1" x="52" y="29" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13.5" font-weight="500">Engineering FastAPI, TypeScript &amp; PostgreSQL/PostGIS backends</text>
+  <text class="t-line l2" x="52" y="29" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13.5" font-weight="500">Bridging Arduino IoT telemetry with real-time ML alerts</text>
+  <text class="t-line l3" x="52" y="29" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13.5" font-weight="500">Crafting 3D vehicle CAD configurators &amp; OpenFOAM CFD pipelines</text>
+  <text class="t-static" x="52" y="29" fill="#0f172a" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="13">Offline-first Android · FastAPI &amp; TS Backends · IoT Telemetry · 3D/CFD</text>
+  <rect class="caret" x="814" y="15" width="7" height="16" rx="1.5" fill="#0369a1"/>
+</svg>

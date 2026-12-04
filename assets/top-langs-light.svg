@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="146" viewBox="0 0 840 146" role="img" aria-label="Top Languages by byte volume across 17 owned repos">
+  <defs><clipPath id="tl-clip"><rect x="24" y="56" width="792" height="12" rx="6"/></clipPath></defs>
+  <rect x="0.5" y="0.5" width="839" height="145" rx="12" fill="#f6f8fb" stroke="#d1d8e0"/>
+  <line x1="14" y1="1.5" x2="826" y2="1.5" stroke="#ffffff" stroke-opacity="0.75"/>
+  <text x="24" y="29" fill="#0369a1" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.1">// TOP LANGUAGES</text>
+  <text x="816" y="29" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="10.5">ACROSS 17 OWNED REPOS (EXCLUDING FORKS)</text>
+  <line x1="24" y1="42" x2="816" y2="42" stroke="#d1d8e0"/>
+  <rect x="24" y="56" width="792" height="12" rx="6" fill="#e2e8f0"/>
+  <g clip-path="url(#tl-clip)"><rect x="24.00" y="56" width="370.29" height="12" fill="#94a3b8"/><rect x="394.29" y="56" width="172.48" height="12" fill="#3b82f6"/><rect x="566.77" y="56" width="72.79" height="12" fill="#ec4899"/><rect x="639.56" y="56" width="63.30" height="12" fill="#38bdf8"/><rect x="702.86" y="56" width="57.76" height="12" fill="#f59e0b"/><rect x="760.62" y="56" width="55.38" height="12" fill="#a78bfa"/></g>
+  <circle cx="29" cy="92" r="4.2" fill="#94a3b8"/>
+  <text x="40" y="96" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">C</text>
+  <text x="266" y="96" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12.5">46.8%</text>
+  <circle cx="299" cy="92" r="4.2" fill="#3b82f6"/>
+  <text x="310" y="96" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Python</text>
+  <text x="536" y="96" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12.5">21.8%</text>
+  <circle cx="569" cy="92" r="4.2" fill="#ec4899"/>
+  <text x="580" y="96" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">C++</text>
+  <text x="806" y="96" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12.5">9.2%</text>
+  <circle cx="29" cy="118" r="4.2" fill="#38bdf8"/>
+  <text x="40" y="122" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">TypeScript</text>
+  <text x="266" y="122" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12.5">8.0%</text>
+  <circle cx="299" cy="118" r="4.2" fill="#f59e0b"/>
+  <text x="310" y="122" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Java</text>
+  <text x="536" y="122" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12.5">7.3%</text>
+  <circle cx="569" cy="118" r="4.2" fill="#a78bfa"/>
+  <text x="580" y="122" fill="#0f172a" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Helvetica, Arial, sans-serif" font-size="13" font-weight="500">Kotlin</text>
+  <text x="806" y="122" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Consolas, monospace" font-size="12.5">7.0%</text>
+</svg>
